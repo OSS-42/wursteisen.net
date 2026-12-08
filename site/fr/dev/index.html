@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eric Wursteisen, projets personnels et code (42 Québec)</title>
+<meta name="description" content="Projets de code personnels d’Eric Wursteisen, tronc commun de 42 Québec : un shell inspiré de bash, un moteur de raycasting, un Pong multijoueur et plus encore.">
+<link rel="canonical" href="https://wursteisen.net/fr/dev/">
+<link rel="alternate" hreflang="en" href="https://wursteisen.net/dev/">
+<link rel="alternate" hreflang="fr" href="https://wursteisen.net/fr/dev/">
+<link rel="alternate" hreflang="x-default" href="https://wursteisen.net/dev/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Eric Wursteisen">
+<meta property="og:title" content="Eric Wursteisen, projets personnels et code (42 Québec)">
+<meta property="og:description" content="Projets de code personnels d’Eric Wursteisen, tronc commun de 42 Québec : un shell inspiré de bash, un moteur de raycasting, un Pong multijoueur et plus encore.">
+<meta property="og:url" content="https://wursteisen.net/fr/dev/">
+<meta property="og:image" content="https://wursteisen.net/og/dev-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eric Wursteisen, side projects">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="profile:first_name" content="Eric">
+<meta property="profile:last_name" content="Wursteisen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eric Wursteisen, projets personnels et code (42 Québec)">
+<meta name="twitter:description" content="Projets de code personnels d’Eric Wursteisen, tronc commun de 42 Québec : un shell inspiré de bash, un moteur de raycasting, un Pong multijoueur et plus encore.">
+<meta name="twitter:image" content="https://wursteisen.net/og/dev-fr.png">
+<meta name="theme-color" content="#3a1a5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23180353%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EEW%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;500;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://wursteisen.net/fr/dev/","inLanguage":"fr-CA","dateModified":"2026-12-08T01:46:18.611Z","mainEntity":{"@type":"Person","@id":"https://wursteisen.net/#eric","name":"Eric Wursteisen","url":"https://wursteisen.net/","image":"https://wursteisen.net/og/pro-en.png","jobTitle":"Responsable de l’agilité et de l’efficacité opérationnelle","description":"Responsable de l’agilité et de l’efficacité opérationnelle chez Crakmedia. Quatorze ans à aider les organisations québécoises à améliorer leurs flux de valeur.","worksFor":{"@type":"Organization","name":"Crakmedia"},"address":{"@type":"PostalAddress","addressLocality":"Québec","addressRegion":"QC","addressCountry":"CA"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Université Laval"},{"@type":"EducationalOrganization","name":"42 Québec"},{"@type":"CollegeOrUniversity","name":"ESIEE Management"}],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Soccer coaching certification S3"}],"knowsLanguage":["fr","en"],"knowsAbout":["Business agility","Agile coaching","Kanban","Scrum","Value stream management","Disciplined Agile","Software development"],"sameAs":["https://www.linkedin.com/in/ericwursteisen","https://github.com/OSS-42","https://medium.com/@eric.wursteisen"]}}</script>
+<style>
+/* VOICE three sides of one person: a senior advisor (calm, indigo), a developer (sunset pastels), a youth soccer coach (pitch green)
+   IDEA a value-stream board: his career drawn as flow lanes on a true time axis, the way he maps organisations
+   PICTURE each side has its own: pro = career arc (scope of influence climbing over real time); dev = quest map of side projects; soccer = tactics board of seasons
+   COLOUR his own indigo #180353 leads, electric blue #295ff4 supports, coral marks "now"; white ground by day, ink-indigo by night
+   TYPE Urbanist (kept from the current site) for display + Inter for text
+   LAYOUT laptop: name and summary left, portrait right, flow lanes full width under them; phone: name, portrait strip, lanes, CTAs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0720);--ink:light-dark(#130a33,#ecebf7);--soft:light-dark(#4b4768,#b3b0cc);--line:light-dark(#e3e1ee,#2a2450);--panel:light-dark(#f3f2fa,#151033);--indigo:#180353;--blue:#295ff4;--blue-ink:light-dark(#1f4fd6,#7d9dff);--coral:#ff6a4d;--acc-ink:var(--blue-ink);--navbg:#180353}
+body[data-side=dev]{--acc-ink:light-dark(#c2357a,#ff9ec4);--navbg:#3a1a5c;--coral:#ff5fa2}
+body[data-side=coach]{--acc-ink:light-dark(#11803d,#5ee08f);--navbg:#0b3d22;--coral:#c6f432}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Urbanist,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{color:var(--soft);max-width:62ch;margin:.6em 0 0}
+:focus-visible{outline:3px solid #130a33;outline-offset:2px;box-shadow:0 0 0 7px #fff;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:#fff;color:#130a33;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navbg);z-index:21}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--navbg) 92%,transparent);transition:background .3s;backdrop-filter:blur(12px);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px}
+.mono{font:800 20px Urbanist,sans-serif;text-decoration:none;letter-spacing:-.03em}
+.links{display:flex;gap:18px;margin-right:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14px;opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;white-space:nowrap}
+.btn.solid{background:#fff;color:var(--navbg);border-color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.lang{min-height:36px;padding:0 12px;font-size:13px}
+nav .btn.solid{min-height:36px;padding:0 14px;font-size:13px}
+@media(max-width:1020px){.links{display:none}.sides{margin-right:auto}}
+@media(max-width:560px){nav .sides .lg-l{display:none}nav .sides .sh{display:inline}nav #navcv{display:none}nav .wrap{gap:10px}}
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px);background:var(--indigo);background-image:radial-gradient(120% 90% at 100% 0%,#295ff4 0%,transparent 55%);color:#fff}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(46px,6.4vw,84px);font-weight:300}
+.hero h1 b{font-weight:800;display:block}
+.role{font:500 clamp(20px,2.2vw,26px)/1.25 Urbanist,sans-serif;margin:18px 0 0;max-width:30ch}
+.tldr{color:#d6d3f2;max-width:56ch;margin:14px 0 24px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.portrait{margin:0;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/8;max-height:330px;justify-self:end;width:100%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+@media(min-width:821px){.hero-top{grid-template-columns:minmax(0,1fr) auto;align-items:center}.portrait{width:clamp(150px,15vw,200px);height:auto;aspect-ratio:1;max-height:none;border-radius:50%;box-shadow:0 0 0 4px #ffffff26,0 20px 40px -20px #000c}.portrait img{object-position:50% 25%;transform:scale(1.25);transform-origin:50% 30%}}
+/* career arc */
+.arc{margin-top:clamp(28px,4vw,48px);background:color-mix(in srgb,#fff 6%,transparent);border:1px solid color-mix(in srgb,#fff 16%,transparent);border-radius:20px;padding:20px clamp(14px,2vw,26px) 18px}
+.arc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:16px}
+.arc-head h2{font-size:clamp(22px,2.4vw,30px);font-weight:700;color:#fff}
+.arc-head p{margin:0;color:#c9c5ee;font-size:14px}
+.arc-grid{display:grid;grid-template-columns:150px minmax(0,1fr);row-gap:0}
+.lv-axis{display:grid;grid-template-rows:repeat(5,54px);font-size:13px;color:#c9c5ee;padding-right:12px}
+.lv-axis span{display:flex;align-items:flex-end;justify-content:flex-end;text-align:right;padding-bottom:4px;border-bottom:1px dashed #ffffff24;line-height:1.2}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(5,54px);column-gap:3px;background:repeating-linear-gradient(180deg,transparent 0 53px,#ffffff1c 53px 54px)}
+.steps li{grid-column:var(--c0)/var(--c1);grid-row:var(--r0)/6;border-radius:8px 8px 0 0;padding:7px 9px;color:#fff;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden}
+.steps a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.steps a:hover b{text-decoration:underline}
+.steps b{font:700 14px/1.15 Urbanist,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps .rt{font-size:13px;line-height:1.25;color:#dfe5ff}
+.steps .l1{background:#24348a}.steps .l2{background:#2b40a8}.steps .l3{background:#3049c0}.steps .l4{background:#3654d6}
+.steps .l5{background:var(--coral);color:#1a0a2e}.steps .l5 .rt{color:#1a0a2e}
+.steps li.n1 .rt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:761px){.steps li.n1{padding:9px 0;align-items:center}.steps li.n1 b{writing-mode:vertical-rl;transform:rotate(180deg);text-overflow:clip;font-size:13.5px}}
+.steps .yr,.steps .lv{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.yaxis{grid-column:2;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));column-gap:3px;font-size:13px;color:#b9b5e0;padding-top:6px;font-variant-numeric:tabular-nums}
+.yaxis span:nth-child(even){visibility:hidden}
+.share{grid-column:1/-1;display:grid;grid-template-columns:150px minmax(0,1fr);margin-top:12px;align-items:center}
+.share>span{font-size:13px;color:#c9c5ee;text-align:right;padding-right:12px}
+.share ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));column-gap:3px;min-height:30px;align-items:center}
+.share li{grid-column:var(--c0)/var(--c1);grid-row:1;font-size:12.5px;color:#e9e7fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share li.band{border:1.5px dashed #b8c7ff;border-radius:6px;padding:3px 8px}
+.share li.dot{grid-row:2;justify-self:center;width:14px;height:14px;border-radius:50%;background:#7ee8d6;padding:0}
+.share li.dot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.share .key{grid-column:2;font-size:13px;color:#b9b5e0;margin-top:8px}
+.share .key i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#7ee8d6;margin:0 6px 0 0;vertical-align:-1px}
+.themes{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.themes li{font-size:13px;padding:5px 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2e;color:#f1effc}
+.themes li:first-child{background:none;border:0;padding-left:0;color:#c9c5ee}
+@media(max-width:760px){.arc-grid{display:block}.lv-axis,.yaxis,.share .key{display:none}
+.steps{display:flex;flex-direction:column-reverse;gap:6px;background:none}
+.steps li{border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;position:relative;padding:9px 12px}
+.steps li a{grid-column:1}
+.steps li.n1 .rt,.steps .yr,.steps .lv{position:static;width:auto;height:auto;clip:auto;overflow:visible;white-space:normal}
+.steps .yr{grid-column:2;grid-row:1;font-size:13px;opacity:.85}
+.steps .lv{grid-column:2;grid-row:2;font-size:12.5px;opacity:.85;text-align:right}
+.share{display:block}.share>span{display:block;text-align:left;margin-bottom:6px}
+.share ol{display:flex;flex-wrap:wrap;gap:6px}.share li.dot{width:auto;height:auto;border-radius:999px;background:#7ee8d633;padding:3px 10px}.share li.dot span{position:static;width:auto;height:auto;clip:auto}}
+@media(max-width:820px){.hero-top{grid-template-columns:1fr}.portrait{order:-1;justify-self:start;max-height:none;aspect-ratio:auto;width:120px;height:120px;border-radius:50%}}
+/* glance */
+.glance{border-bottom:1px solid var(--line);padding-block:28px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:20px}
+.fig b{display:block;font:700 clamp(36px,4vw,52px)/1 Urbanist,sans-serif;color:var(--acc-ink);letter-spacing:-.03em}
+.fig span{color:var(--soft);font-size:15px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about p{max-width:62ch}
+.edu{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:2px}
+.edu li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.edu .yr{font:700 18px Urbanist,sans-serif;color:var(--acc-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.edu strong{display:block;font-weight:600}
+.edu span{color:var(--soft);font-size:15px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+/* experience */
+.xp{background:var(--panel)}
+.jobs{margin-top:32px;display:grid;gap:0}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:80px}
+.job:target{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%)}
+.when{font:700 22px/1.1 Urbanist,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.job.current .when{color:light-dark(#b8321a,#ff8a70)}
+body[data-side=coach] .job.current .when{color:inherit}
+.job .win{font-weight:600;margin:.45em 0 .2em;max-width:68ch}
+.job h3{font-size:24px;font-weight:700}
+.job .lead{font-size:17px;margin:.5em 0 .4em;max-width:68ch}
+.job p.more{color:var(--soft);margin:.35em 0 0;max-width:68ch;font-size:15.5px}
+.tag{display:inline-block;margin-left:10px;font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:var(--coral);color:#1a0a2e;vertical-align:middle}
+@media(max-width:640px){.job{grid-template-columns:1fr;gap:6px}}
+/* writing + talks */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:32px}
+.plat h3{font-size:20px;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.plat ul,.talks ul{list-style:none;padding:0;margin:0}
+.plat li{border-bottom:1px solid var(--line)}
+.plat a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;text-decoration:none}
+.plat a:hover .t{color:var(--acc-ink);text-decoration:underline}
+.lg{font-size:12px;font-weight:600;color:var(--soft);white-space:nowrap;padding-top:3px}
+.talks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px)}
+.talks li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.talks .yr{font:700 20px Urbanist,sans-serif;color:var(--acc-ink)}
+.talks .venue{display:block;color:var(--soft);font-size:14px}
+.talks a{color:var(--acc-ink)}
+@media(max-width:820px){.talks{grid-template-columns:1fr}}
+/* sides */
+.sides{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,#fff 12%,transparent);border:1px solid color-mix(in srgb,#fff 20%,transparent);flex-wrap:nowrap}
+.sides a{display:inline-flex;align-items:center;text-decoration:none}
+.sides a,.sides button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:none;color:#f1effc;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.sides .sh{display:none}
+.sides button[aria-pressed=true],.sides a[aria-current=page]{background:#fff;color:var(--indigo)}
+body:not([data-side=pro]) [data-s=pro],body:not([data-side=dev]) [data-s=dev],body:not([data-side=coach]) [data-s=coach]{display:none}
+/* coach */
+.coach-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,64px);align-items:stretch}
+.facts{list-style:none;padding:0;margin:24px 0 0}
+.facts li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.facts strong{font:700 18px Urbanist,sans-serif}
+.facts span{color:var(--soft)}
+@media(max-width:820px){.coach-grid{grid-template-columns:1fr}}
+
+/* dev hero: sunset pastels, fixed palette */
+.dev-hero{position:relative;overflow:hidden;color:#2a1440;background:linear-gradient(180deg,#ffd6e5 0%,#ffc2a8 42%,#d9b8ff 78%,#9fd8ff 100%)}
+.dev-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sun{position:absolute;right:-6vw;top:8%;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#fff3a8 0%,#ffa07a 55%,#ff5fa2 100%);-webkit-mask:linear-gradient(#000 52%,transparent 52%),repeating-linear-gradient(180deg,#000 0 18px,transparent 18px 26px);mask:linear-gradient(#000 52%,transparent 52%),repeating-linear-gradient(180deg,#000 0 18px,transparent 18px 26px);opacity:.85}
+.dev-hero h1{font:700 clamp(44px,6vw,80px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.dev-hero .role{font:500 clamp(19px,2vw,24px)/1.3 'Space Grotesk',sans-serif}
+.dev-hero .tldr{color:#4a2d63}
+.dev-hero .btn{border-color:#2a1440}
+.dev-hero .btn.solid{background:#2a1440;color:#ffd6e5;border-color:#2a1440}
+.term{position:relative;background:#241238;color:#f4e9ff;border-radius:18px;box-shadow:0 0 0 1px #ffffff40,0 24px 48px -24px #5a1f6a;font:14px/1.5 'JetBrains Mono',monospace;overflow:hidden}
+.term-bar{display:flex;gap:7px;align-items:center;padding:12px 16px;background:#2f1847;color:#c9b3e6;font-size:13px}
+.term-bar i{flex:none;width:11px;height:11px;border-radius:50%;background:#ff7eb3}.term-bar i:nth-child(2){background:#ffc27a}.term-bar i:nth-child(3){background:#7ee8d6}
+.term-bar span{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.git{padding:14px 16px 18px}
+.cmt{position:relative;display:block;padding:8px 0 8px 40px;text-decoration:none;color:inherit}
+.cmt::before{content:"";position:absolute;left:11px;top:0;bottom:0;border-left:2px solid #ff9ec4}
+.cmt:first-child::before{top:18px}.cmt:last-child::before{bottom:calc(100% - 18px)}
+.cmt .d{position:absolute;left:5px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #241238}
+.cmt.br::after{content:"";position:absolute;left:12px;top:19px;width:16px;border-top:2px dashed #7ee8d6}
+.cmt.br .d{left:26px}.cmt.br{padding-left:52px}
+.cmt b{color:var(--c);font-weight:600}
+.cmt .h{color:#a98bc9}
+.cmt small{display:block;color:#c9b3e6;font-size:13px}
+.cmt:hover b{text-decoration:underline}
+.cmt.head b::after{content:" (HEAD)";color:#7ee8d6}
+.cmt.wip .d{background:none;border:2px dashed var(--c)}
+@media(max-width:820px){.dev-hero .wrap{grid-template-columns:1fr}.sun{width:80vw;right:-30vw;top:-10%}}
+.dv-top{align-items:end!important;margin-bottom:clamp(20px,3vw,32px)}
+.dv-top .tldr{margin-top:0}
+#map-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:stretch}
+.map{position:relative;aspect-ratio:5/3;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px #2a1440,0 30px 60px -30px #5a1f6a;background:#a9d3ec}
+.zone.water{color:#3d7ea6;font-style:italic;font-weight:500;letter-spacing:.2em;text-shadow:none}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.pin svg,.qc-h svg{display:block}
+.hud{position:absolute;left:16px;top:14px;display:flex;flex-direction:column;gap:2px;background:#241238e6;color:#f4e9ff;padding:10px 14px;border-radius:12px;font:500 13px 'JetBrains Mono',monospace}
+.hud strong{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#ffd6e5}
+.zone{position:absolute;transform:translate(-50%,-50%);font:600 11px Inter,sans-serif;letter-spacing:.08em;color:#4a4540;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff;white-space:nowrap;pointer-events:none;text-transform:uppercase;opacity:.8}
+.pin{position:absolute;transform:translate(-50%,-100%);width:46px;height:52px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 6px #2a144066)}
+.pin .bd{position:absolute;inset:0 0 6px;border-radius:14px;background:#241238;border:2.5px solid var(--c);display:grid;place-items:center}
+.pin .bd::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--c)}
+.pin svg{width:24px;height:24px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pin.wip .bd{border-style:dashed}
+.pin[aria-pressed=true] .bd{background:var(--c)}.pin[aria-pressed=true] svg{stroke:#241238}
+.pin[aria-pressed=true]::before{content:"";position:absolute;left:50%;bottom:-6px;width:26px;height:10px;margin-left:-13px;border-radius:50%;background:var(--c);opacity:.6;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.pin:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #130a33}
+.qcard{background:#241238f2;color:#f4e9ff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1.5px var(--c,#ff9ec4)}
+.qcard img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;background:#000}
+.qc-b{padding:14px 16px 16px}
+.qc-h{display:flex;gap:10px;align-items:center}
+.qc-h i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--c);display:grid;place-items:center}
+.qc-h svg{width:20px;height:20px;stroke:#241238;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qc-h h3{font:700 19px 'Space Grotesk',sans-serif;letter-spacing:-.01em}
+.qc-h small{display:block;font:500 12px 'JetBrains Mono',monospace;color:#c9b3e6}
+.qc-st{margin:10px 0 0;font-size:13px;color:#7ee8d6}.qc-st.wip{color:#ffe07a}
+.qcard p{margin:8px 0 10px;font-size:14px;line-height:1.5;color:#e6d9f5}
+.qc-row{display:flex;justify-content:space-between;gap:12px;font:500 12px 'JetBrains Mono',monospace;border-top:1px solid #ffffff22;padding-top:8px;color:#c9b3e6}
+.qc-row b{color:var(--c);font-weight:600;text-align:right}
+.qc-go{display:inline-flex;margin-top:12px;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;background:var(--c);color:#241238;font:600 14px Inter,sans-serif;text-decoration:none}
+@media(max-width:900px){#map-wrap{grid-template-columns:1fr!important}}
+
+/* 3D stages: a tilted ground plane (CSS 3D, no WebGL), billboards stand up facing the viewer */
+.stage3d{--tilt:52deg;--yaw:-8deg;--u:1px;position:relative;perspective:1500px;perspective-origin:50% -10%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.stage3d.drag{cursor:grabbing}
+.plane{position:absolute;transform-style:preserve-3d;transform:rotateX(var(--tilt)) rotateZ(var(--yaw));transform-origin:50% 55%}
+.plane .ground{position:absolute;inset:0;overflow:hidden}
+.plane .ground>svg{position:absolute;inset:0;width:100%;height:100%}
+.plane .layer{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.plane .layer>*{pointer-events:auto}
+.plane .slab{position:absolute;left:0;right:0;top:100%;height:calc(22 * var(--u));transform-origin:top;transform:rotateX(-90deg)}
+.bb,.plane .pin,.plane .zone{transform-origin:50% 100%;transform:translate(-50%,-100%) translateZ(calc(var(--z,0) * var(--u))) rotateZ(calc(-1 * var(--yaw))) rotateX(calc(-1 * var(--tilt)))}
+.bb{position:absolute;pointer-events:none}
+.box{position:absolute;transform-style:preserve-3d;pointer-events:none}
+.box i{position:absolute;display:block}
+.box .rf{inset:0;transform:translateZ(calc(var(--h) * var(--u)))}
+.box .fr{left:0;right:0;bottom:0;height:calc(var(--h) * var(--u));transform-origin:bottom;transform:rotateX(-90deg)}
+.box .bk{left:0;right:0;top:0;height:calc(var(--h) * var(--u));transform-origin:top;transform:rotateX(90deg)}
+.box .wl{left:0;top:0;bottom:0;width:calc(var(--h) * var(--u));transform-origin:left;transform:rotateY(-90deg)}
+.box .el{right:0;top:0;bottom:0;width:calc(var(--h) * var(--u));transform-origin:right;transform:rotateY(90deg)}
+.hint{position:absolute;right:14px;top:14px;margin:0;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:999px;pointer-events:none}
+/* dev map stage */
+.map.stage3d{aspect-ratio:16/10;background:linear-gradient(180deg,#ffd9e6 0%,#ffc9b0 30%,#bfe0f2 52%,#a9d3ec 100%)}
+.map .plane{left:5%;width:90%;aspect-ratio:5/3;top:5%}
+.map .ground{border-radius:26px;background:#a9d3ec;box-shadow:0 0 0 2px #8fc0dd}
+.map .slab{background:linear-gradient(#7fb3d1,#5d93b6);border-radius:0 0 10px 10px}
+.map .hint{background:#241238d9;color:#ffe0ec}
+.tw .rf{background:#f6f1e8;box-shadow:inset 0 0 0 1px #d9d0c0}
+.tw .fr{background:#cfc5b4}.tw .bk{background:#e8e1d4}.tw .wl{background:#ddd4c4}.tw .el{background:#c4baa8}
+.tw.gl .rf{background:#ece6fa;box-shadow:inset 0 0 0 1px #c9bfe6}
+.tw.gl .fr{background:repeating-linear-gradient(0deg,#b4aad6 0 3px,#cfc6ec 3px 6px)}.tw.gl .wl{background:repeating-linear-gradient(0deg,#c2b9e0 0 3px,#dcd5f2 3px 6px)}.tw.gl .el{background:repeating-linear-gradient(0deg,#a89dcc 0 3px,#c3b9e4 3px 6px)}.tw.gl .bk{background:#d8d0f0}
+.tw::before{content:"";position:absolute;inset:0;background:#4a3a5a33;transform:translate(calc(var(--h) * var(--u) * .35),calc(var(--h) * var(--u) * .2));border-radius:2px}
+.tree{width:calc(12 * var(--u));height:calc(17 * var(--u));background:radial-gradient(circle at 50% 36%,#93c97c 0 33%,#6fae5d 34% 47%,transparent 48%),linear-gradient(#7a5a3c,#7a5a3c) 50% 100%/calc(2 * var(--u)) 40% no-repeat}
+.plane .zone{display:block;font-size:10.5px;background:#ffffffb8;padding:2px 6px;border-radius:4px;text-shadow:none;opacity:1}
+.plane .zone.water{background:none}
+@media(max-width:760px){.map.stage3d{aspect-ratio:1/1;--tilt:46deg}.map .plane{left:-8%;width:116%;top:14%}.plane .zone{display:none}.map .hint{display:none}.hint{top:auto;bottom:8px;right:8px;font-size:11px}}
+@media(max-width:760px){.zone{display:none}.hud{top:auto;bottom:8px;left:8px;padding:5px 9px;font-size:11px}.hud strong{font-size:13px}.pin{width:34px;height:40px}.pin .bd{border-radius:10px}.pin svg{width:17px;height:17px}}
+/* coach hero: pitch green, fixed palette */
+.coach-hero{color:#fff;background:#0f6b3a;background-image:repeating-linear-gradient(90deg,#0f6b3a 0 8%,#127a43 8% 16%)}
+.coach-hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.coach-hero h1{font:800 clamp(52px,7vw,96px)/.92 'Barlow Condensed',sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.coach-hero .role{font:600 clamp(20px,2.2vw,26px)/1.2 'Barlow Condensed',sans-serif;letter-spacing:.01em}
+.coach-hero .tldr{color:#d8f3e2}
+.coach-hero .btn.solid{background:#c6f432;color:#0b3d22;border-color:#c6f432}
+.pcard{display:flex;gap:18px;align-items:flex-end;margin-bottom:26px}
+.pcard img{width:132px;height:165px;border-radius:14px;object-fit:cover;object-position:50% 15%;border:3px solid #fff;background:#000;transform:rotate(-3deg)}
+.pcard span{font:800 44px/1 'Barlow Condensed',sans-serif;color:#c6f432}
+.pcard small{display:block;font:600 14px Inter,sans-serif;color:#d8f3e2}
+.board{background:#0b5a30;border-radius:18px;padding:12px;box-shadow:inset 0 0 0 1px #ffffff30}
+.board svg{display:block;width:100%;height:auto}
+.board text{font-family:'Barlow Condensed',sans-serif;font-weight:800}
+
+/* soccer pitch stage */
+.board.stage3d{--tilt:56deg;--yaw:0deg;padding:0;aspect-ratio:5/4;border-radius:18px;background:radial-gradient(ellipse at 50% -10%,#e8ffd0 0,#5fae78 30%,#0b5a30 70%);box-shadow:inset 0 0 0 1px #ffffff30}
+.board .plane{left:7%;width:86%;aspect-ratio:600/380;top:20%}
+.board .ground{background:repeating-linear-gradient(90deg,#16803f 0 10%,#1a8c46 10% 20%);border-radius:4px;box-shadow:0 0 0 calc(6 * var(--u)) #127236}
+.board .slab{background:linear-gradient(#0d4f29,#083a1e)}
+.board .hint{background:#0b3d22d9;color:#e9ffd0}
+.goal .rf,.goal .bk,.goal .wl,.goal .el{background:repeating-linear-gradient(0deg,#ffffff55 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,#ffffff55 0 1px,transparent 1px 5px)}
+.goal .fr{border:calc(2.4 * var(--u)) solid #fff;border-bottom:0}
+.tok{display:grid;justify-items:center;gap:calc(4 * var(--u))}
+.tok b{display:grid;place-items:center;width:calc(76 * var(--u));height:calc(76 * var(--u));border-radius:50%;background:#fff;color:#0b3d22;border:calc(4 * var(--u)) solid #0b3d22;font:800 calc(28 * var(--u))/1 'Barlow Condensed',sans-serif;box-shadow:0 calc(8 * var(--u)) calc(14 * var(--u)) #0006}
+.tok.now b{background:#c6f432}
+.tok span{font:800 calc(26 * var(--u))/1 'Barlow Condensed',sans-serif;color:#fff;text-shadow:0 2px 6px #0008;white-space:nowrap}
+@media(max-width:760px){.board.stage3d{aspect-ratio:5/4;--tilt:50deg}.board .plane{left:2%;width:96%;top:22%}}
+
+/* v14 realistic map */
+.map.stage3d{--tilt:54deg;--yaw:-6deg;aspect-ratio:16/10;background:#628ba6;perspective:1300px;perspective-origin:50% -20%;box-shadow:0 30px 60px -30px #5a1f6a}
+.map .sky{position:absolute;left:0;right:0;top:0;height:9%;background:linear-gradient(180deg,#f3d9c6 0%,#e9dcd2 45%,#c9d6dd 80%,#a9bfcc00 100%);z-index:1;pointer-events:none}
+.map .haze{position:absolute;left:0;right:0;top:0;height:16%;background:linear-gradient(180deg,#efe3d8 0%,#e6e2dc99 30%,#d8e2e800 100%);pointer-events:none;z-index:2}
+.map .plane{left:-3%;width:106%;aspect-ratio:5/3;top:-13%;transform-origin:50% 60%}
+.map .ground{border-radius:0;background:#628ba6;box-shadow:0 0 0 calc(500 * var(--u)) #628ba6;overflow:visible}.map .ground>svg{overflow:hidden}
+.map .hud,.map .hint{z-index:3}
+.map .hud{background:#1d1b22d9;backdrop-filter:blur(6px);color:#eef0f2}
+.map .hud strong{color:#fff}
+.map .hint{background:#1d1b22b3;color:#eef0f2}
+.tw .rf{background:#ebe8e2;box-shadow:inset 0 0 0 calc(.8 * var(--u)) #cfcac1}
+.tw .fr{background:#d4cfc6}.tw .wl{background:#e0dcd4}.tw .el{background:#aaa49a}.tw .bk{background:#c4beb4}
+.tw.cc .rf{background:#e4ddd2}.tw.cc .fr{background:#cbbfae}.tw.cc .wl{background:#d8cebf}.tw.cc .el{background:#a59a8a}
+.tw.gl .rf{background:#d9dee2;box-shadow:inset 0 0 0 calc(1 * var(--u)) #b7c0c7}
+.tw.gl .fr{background:repeating-linear-gradient(0deg,#8ea1b0 0 calc(2 * var(--u)),#a7b7c3 calc(2 * var(--u)) calc(3.4 * var(--u)))}
+.tw.gl .wl{background:repeating-linear-gradient(0deg,#a9b9c4 0 calc(2 * var(--u)),#c3d0d8 calc(2 * var(--u)) calc(3.4 * var(--u)))}
+.tw.gl .el{background:repeating-linear-gradient(0deg,#6f8291 0 calc(2 * var(--u)),#7f909d calc(2 * var(--u)) calc(3.4 * var(--u)))}
+.tw.gl .bk{background:#8496a4}
+.tw.gl2 .rf{background:#e3e1dc}.tw.gl2 .fr{background:repeating-linear-gradient(90deg,#b9b3a9 0 calc(1.2 * var(--u)),#9aa6ad calc(1.2 * var(--u)) calc(3 * var(--u)))}.tw.gl2 .wl{background:repeating-linear-gradient(90deg,#c9c3b9 0 calc(1.2 * var(--u)),#b2bec4 calc(1.2 * var(--u)) calc(3 * var(--u)))}.tw.gl2 .el{background:repeating-linear-gradient(90deg,#958f86 0 calc(1.2 * var(--u)),#77838a calc(1.2 * var(--u)) calc(3 * var(--u)))}.tw.gl2 .bk{background:#8f8a82}
+.tw::before{background:#3b3a3f2e;transform:translate(calc(var(--h) * var(--u) * .42),calc(var(--h) * var(--u) * -.28));border-radius:0;filter:blur(calc(1.5 * var(--u)))}
+.map .pin{width:34px;height:44px;filter:drop-shadow(0 3px 4px #0005)}
+.map .pin .bd{inset:0 0 10px;border-radius:50%;background:#fff;border:2.5px solid var(--c)}
+.map .pin .bd::after{bottom:-12px;margin-left:-1px;border:0;width:2px;height:10px;background:#fff;box-shadow:0 0 0 .5px #0003}
+.map .pin svg{width:17px;height:17px;stroke:#2b2533}
+.map .pin[aria-pressed=true] .bd{background:var(--c);border-color:#fff}
+.map .pin[aria-pressed=true] svg{stroke:#1d1b22}
+.map .pin::before{display:none}
+.plane .zone{background:none;color:#4a4744;font:600 10.5px Inter,sans-serif;letter-spacing:.12em;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff}
+.plane .zone.water{color:#e3edf3;text-shadow:none;font-style:italic;letter-spacing:.3em}
+@media(max-width:760px){.map.stage3d{aspect-ratio:1/1;--tilt:50deg}.map .plane{left:-14%;width:128%;top:6%}.map .pin{width:28px;height:36px}.map .pin svg{width:14px;height:14px}.map .pin .bd{inset:0 0 8px}}
+
+/* v15 aerial texture */
+#map-wrap>.map{width:100%;height:auto;align-self:start;min-width:0}
+#map-wrap>.qcard{align-self:start}
+.qcard img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.map.stage3d{background:#1d4760}
+.map .ground{background:#1d4760;box-shadow:0 0 0 calc(500 * var(--u)) #1d4760}
+.map .ground img.aerial{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.map .haze{background:linear-gradient(180deg,#d9dcdc 0%,#c9d3d888 30%,#b9c8d000 100%)}
+.tw .rf{background:radial-gradient(circle at 30% 35%,#e9e7e2 0 8%,transparent 9%),radial-gradient(circle at 70% 60%,#dcdad5 0 10%,transparent 11%),#a9a7a2;box-shadow:inset 0 0 0 calc(.9 * var(--u)) #c9c7c2}
+.tw .fr,.tw .wl,.tw .el,.tw .bk{background-image:repeating-linear-gradient(0deg,transparent 0 calc(1.3 * var(--u)),#2c3540 calc(1.3 * var(--u)) calc(2.6 * var(--u))),repeating-linear-gradient(90deg,transparent 0 calc(.7 * var(--u)),#00000055 calc(.7 * var(--u)) calc(1.6 * var(--u)))}
+.tw .fr{background-color:#c9c3b8}.tw .wl{background-color:#ddd8ce}.tw .el{background-color:#8f8a81}.tw .bk{background-color:#a8a299}
+.tw.cc .fr{background-color:#b8a48c}.tw.cc .wl{background-color:#cdbba3}.tw.cc .el{background-color:#857661}.tw.cc .bk{background-color:#9d8c76}
+.tw.gl .rf,.tw.gl2 .rf{background:radial-gradient(circle at 50% 50%,#d9d7d2 0 14%,transparent 15%),#8f949a}
+.tw.gl .fr{background:linear-gradient(100deg,#ffffff00 30%,#ffffff40 45%,#ffffff00 60%),repeating-linear-gradient(0deg,#5f7486 0 calc(2.2 * var(--u)),#7d93a5 calc(2.2 * var(--u)) calc(2.6 * var(--u))),#6b8194}
+.tw.gl .wl{background:linear-gradient(80deg,#ffffff30 10%,#ffffff00 40%),repeating-linear-gradient(0deg,#8aa0b2 0 calc(2.2 * var(--u)),#a8bccb calc(2.2 * var(--u)) calc(2.6 * var(--u)))}
+.tw.gl .el{background:repeating-linear-gradient(0deg,#3d4c5a 0 calc(2.2 * var(--u)),#56687a calc(2.2 * var(--u)) calc(2.6 * var(--u)))}
+.tw.gl .bk{background:#4d5e6e}
+.tw.gl2 .fr{background:repeating-linear-gradient(90deg,#d6d1c7 0 calc(.9 * var(--u)),#3e4a55 calc(.9 * var(--u)) calc(2.4 * var(--u)))}
+.tw.gl2 .wl{background:repeating-linear-gradient(90deg,#e4e0d8 0 calc(.9 * var(--u)),#5d6c79 calc(.9 * var(--u)) calc(2.4 * var(--u)))}
+.tw.gl2 .el{background:repeating-linear-gradient(90deg,#9f9a91 0 calc(.9 * var(--u)),#2c3640 calc(.9 * var(--u)) calc(2.4 * var(--u)))}
+.tw.gl2 .bk{background:#6f6a63}
+.tw::before{background:#0a10187a;filter:blur(calc(1.2 * var(--u)))}
+.plane .zone{color:#fff;text-shadow:0 0 3px #000,0 1px 4px #000c}
+.plane .zone.water{color:#cfe3ee;text-shadow:0 1px 3px #0008}
+
+/* v18 living map */
+.plane .live{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.plane .live i{position:absolute;left:0;top:0;display:block;will-change:transform}
+.plane .live.match{inset:auto}
+.pl{width:calc(3.4 * var(--u));height:calc(3.4 * var(--u));margin:calc(-1.7 * var(--u)) 0 0 calc(-1.7 * var(--u));border-radius:50%;box-shadow:0 0 0 calc(.5 * var(--u)) #0006}
+.pl.t0{background:#c6f432}.pl.t1{background:#f04a3a}.pl.gk.t0{background:#2fd3ff}.pl.gk.t1{background:#ffd23a}
+.ball{width:calc(2.2 * var(--u));height:calc(2.2 * var(--u));margin:calc(-1.1 * var(--u)) 0 0 calc(-1.1 * var(--u));border-radius:50%;background:#fff;box-shadow:0 0 calc(2 * var(--u)) #fff}
+.car{width:calc(7 * var(--u));height:calc(3.2 * var(--u));border-radius:calc(1 * var(--u));background:var(--c);box-shadow:0 0 0 calc(.4 * var(--u)) #0007,calc(.8 * var(--u)) calc(.8 * var(--u)) calc(1 * var(--u)) #0006}
+.boat{border-radius:40% 60% 60% 40%/50%;background:#f4f2ee;box-shadow:calc(1 * var(--u)) calc(1 * var(--u)) calc(1.5 * var(--u)) #0005}
+.boat::after{content:"";position:absolute;right:100%;top:15%;height:70%;width:260%;background:linear-gradient(270deg,#ffffffaa,#ffffff00);border-radius:50%}
+.boat.cargo{width:calc(34 * var(--u));height:calc(6.4 * var(--u));background:repeating-linear-gradient(90deg,#b5452f 0 calc(3 * var(--u)),#2f5f8a calc(3 * var(--u)) calc(6 * var(--u)),#c79a35 calc(6 * var(--u)) calc(9 * var(--u))) calc(5 * var(--u)) 50%/calc(26 * var(--u)) 70% no-repeat,#8c2f2a}
+.boat.cargo::after{width:120%}
+.boat.ferry{width:calc(14 * var(--u));height:calc(4.6 * var(--u));background:linear-gradient(#fff,#fff) 30% 50%/45% 60% no-repeat,#1f5fa6}
+.boat.sail{width:calc(4.4 * var(--u));height:calc(2 * var(--u))}
+.boat.sail::before{content:"";position:absolute;left:30%;top:-120%;width:40%;height:120%;background:#fff;clip-path:polygon(0 100%,100% 100%,40% 0)}
+.boat.tug{width:calc(5.4 * var(--u));height:calc(2.8 * var(--u));background:#e2a52b}
+.boat.speed{width:calc(4.6 * var(--u));height:calc(1.8 * var(--u));background:#fff}
+.boat.speed::after{width:700%}
+.neonb .rf{background:#1b1530;box-shadow:inset 0 0 0 calc(1 * var(--u)) #ff4fd8,inset 0 0 calc(5 * var(--u)) #ff4fd8aa}
+.neonb .fr,.neonb .wl,.neonb .el,.neonb .bk{background:repeating-linear-gradient(0deg,#191327 0 calc(4.6 * var(--u)),#ff4fd8 calc(4.6 * var(--u)) calc(5.2 * var(--u)),#191327 calc(5.2 * var(--u)) calc(9.6 * var(--u)),#2fe0ff calc(9.6 * var(--u)) calc(10.2 * var(--u)));overflow:hidden}
+.neonb .fr::after,.neonb .wl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ff4fd800,#ff4fd8aa,#2fe0ffaa,#ffe14f99,#ff4fd800);background-size:200% 100%;mix-blend-mode:screen;animation:neon 2.4s linear infinite}
+.neonb .fr::before{content:"";position:absolute;left:30%;right:30%;bottom:0;height:calc(6 * var(--u));background:#ffe9a8;box-shadow:0 0 calc(6 * var(--u)) #ffd23a}
+@keyframes neon{0%{opacity:.35}12%{opacity:.9}14%{opacity:.4}16%{opacity:.95}60%{opacity:.7}100%{opacity:.35}}
+.sign b{display:block;font:800 calc(10 * var(--u))/1 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#ffe6fb;padding:calc(1.5 * var(--u)) calc(3 * var(--u));border:calc(.8 * var(--u)) solid #ff4fd8;border-radius:calc(2 * var(--u));background:#1b1530e6;text-shadow:0 0 calc(2 * var(--u)) #ff4fd8,0 0 calc(5 * var(--u)) #ff4fd8;box-shadow:0 0 calc(5 * var(--u)) #ff4fd8,inset 0 0 calc(3 * var(--u)) #2fe0ff88;animation:flick 3.2s steps(1) infinite}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.45}50%{opacity:1}52%{opacity:.6}53%{opacity:1}}
+.arch{position:absolute;transform-style:preserve-3d;pointer-events:none;transform:rotateZ(-10deg)}
+.fl .rf{background:#f3f1ec;box-shadow:inset 0 0 0 calc(.6 * var(--u)) #d9d6cf}
+.fl .fr{background:linear-gradient(0deg,#6f8fa6 0 72%,#f5f3ee 72%)}.fl .wl{background:linear-gradient(0deg,#a9c2d3 0 72%,#ffffff 72%)}.fl .el{background:linear-gradient(0deg,#4d6a80 0 72%,#cfccc5 72%)}.fl .bk{background:linear-gradient(0deg,#5a7890 0 72%,#e2dfd8 72%)}
+.stand .rf{background:repeating-linear-gradient(90deg,#f4f4f0 0 calc(2 * var(--u)),#e2e2dc calc(2 * var(--u)) calc(2.4 * var(--u)))}
+.stand .fr,.stand .wl,.stand .el,.stand .bk{background:repeating-linear-gradient(0deg,#2f5d9e 0 calc(1.2 * var(--u)),#24497d calc(1.2 * var(--u)) calc(2.2 * var(--u)))}
+.flood .rf{background:#fffbe0;box-shadow:0 0 calc(4 * var(--u)) #fff6b0}
+.flood .fr,.flood .wl,.flood .el,.flood .bk{background:#c9c9c4}
+.qcard.arcade{box-shadow:0 0 0 1.5px #ff4fd8,0 0 24px -6px #ff4fd8}
+.qc-top{padding-bottom:10px}
+.qc-tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.qc-tabs button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff10;color:#f4e9ff;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.qc-tabs svg{width:15px;height:15px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qc-tabs button[aria-pressed=true]{background:var(--c);color:#241238;border-color:var(--c)}
+.qc-tabs button[aria-pressed=true] svg{stroke:#241238}
+.qc-shot{position:relative}
+.qc-nav{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:0;background:#241238d9;color:#fff;font:700 22px/1 Inter,sans-serif;cursor:pointer}
+.qc-nav.prev{left:8px}.qc-nav.next{right:8px}
+.qc-gt{margin:0;font:700 17px 'Space Grotesk',sans-serif;color:var(--c)}
+.qc-tabs button:focus-visible,.qc-nav:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #130a33}
+.map .pin.neon .bd{border-color:#ff4fd8;box-shadow:0 0 10px #ff4fd8,0 0 0 2px #2fe0ff}
+@media(prefers-reduced-motion:reduce){.neonb .fr::after,.neonb .wl::after,.sign b{animation:none}}
+/* v14 soccer: fixed pitch blended in the hero */
+.board.stage3d{--tilt:58deg;background:none;box-shadow:none;border-radius:0;overflow:visible;cursor:default;touch-action:auto;aspect-ratio:5/3.4;perspective:1600px}
+.board .plane{left:5%;width:90%;top:8%}
+.board .ground{background:repeating-linear-gradient(90deg,#1a8c46 0 10%,#1f9a4f 10% 20%);border-radius:0;box-shadow:0 0 0 calc(10 * var(--u)) #158040,0 calc(30 * var(--u)) calc(60 * var(--u)) calc(10 * var(--u)) #06331b99}
+.board .slab{display:none}
+@media(max-width:760px){.board.stage3d{aspect-ratio:5/3.6;--tilt:54deg}.board .plane{left:2%;width:96%;top:8%}}
+@media(max-width:820px){.coach-hero .wrap{grid-template-columns:1fr}}
+/* contact */
+.contact{background:var(--navbg);color:#fff}
+.contact .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.contact h2{font-size:clamp(28px,3.6vw,48px);font-weight:300;max-width:none;text-wrap:balance}
+.contact h2 b{font-weight:800}
+footer{background:var(--navbg);color:#b9b5e0;font-size:13px;padding:0 max(5vw,16px) calc(24px + env(safe-area-inset-bottom,0px))}
+footer .wrap{border-top:1px solid #ffffff2a;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body data-side="dev">
+<a class="skip" href="#main">Aller au contenu</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mono" href="#main">EW</a>
+    <div class="sides" role="group" aria-label="Side" id="sides"><a href="../index.html"><span class="lg-l">Professionnel</span><span class="sh">Pro</span></a><a href="index.html" aria-current="page"><span class="lg-l">Développeur</span><span class="sh">Dév</span></a><a href="../coach/index.html"><span class="lg-l">Entraîneur soccer</span><span class="sh">Soccer</span></a></div>
+    <div class="links" id="links"><a href="#map-wrap">Carte</a></div>
+    <a class="btn lang" id="lang" href="../../dev/index.html" hreflang="en" aria-label="Switch to English" lang="en">EN</a>
+    <a class="btn solid" id="navcv" href="https://wursteisen.net/CV_EW_FR.pdf">CV</a>
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main id="main"><header class="dev-hero band" data-s="dev">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap dv-top">
+    <div>
+      <h1>Eric Wursteisen</h1>
+      <p class="role" id="dvRole">Développeur, tronc commun de 42 Québec complété.</p>
+    </div>
+    <div>
+      <p class="tldr" id="dvTldr">Je suis retourné à l’école à 42 pour coder moi-même : C, C++ et TypeScript, d’un shell inspiré de bash à un moteur de raycasting et un Pong multijoueur.</p>
+      <div class="ctas"><a class="btn solid" href="https://github.com/OSS-42" rel="noopener">GitHub @OSS-42</a></div>
+    </div>
+  </div>
+  <div class="wrap" id="map-wrap">
+    <div class="map stage3d" id="map" style="--u: 0.8630px;">
+      <div class="plane" id="plane">
+        <div class="ground"><img class="aerial" src="../../img/aerial.webp" alt="" width="2400" height="1440" fetchpriority="high"></div>
+        <div class="layer" id="towers" aria-hidden="true"><div class="box tw gl" style="left:45.15%;top:33.42%;width:2.69%;height:2.73%;--h:52"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:47.01%;top:27.72%;width:2.83%;height:1.95%;--h:36"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:50.56%;top:26.62%;width:1.87%;height:2.59%;--h:32"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:54.44%;top:29.26%;width:2.51%;height:3.17%;--h:43"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:45.21%;top:55.77%;width:1.32%;height:3.17%;--h:13"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:56.82%;top:30.65%;width:1.52%;height:2.39%;--h:38"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:65.92%;top:25.23%;width:2.41%;height:4.30%;--h:18"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:66.94%;top:39.28%;width:1.46%;height:3.05%;--h:23"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:36.79%;top:57.02%;width:2.07%;height:2.14%;--h:8"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:49.80%;top:42.70%;width:2.47%;height:3.66%;--h:73"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:53.38%;top:29.26%;width:2.81%;height:4.10%;--h:56"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:39.06%;top:57.89%;width:2.43%;height:2.29%;--h:6"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:53.08%;top:30.04%;width:1.52%;height:3.54%;--h:61"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:43.09%;top:36.09%;width:2.83%;height:4.03%;--h:70"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:62.01%;top:38.68%;width:2.61%;height:4.12%;--h:32"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:48.47%;top:35.44%;width:2.12%;height:3.90%;--h:72"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:43.02%;top:44.01%;width:2.19%;height:3.58%;--h:29"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:43.67%;top:45.36%;width:2.76%;height:3.60%;--h:31"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:34.78%;top:53.61%;width:1.62%;height:2.65%;--h:10"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:43.06%;top:31.60%;width:1.24%;height:2.83%;--h:48"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:47.41%;top:44.92%;width:2.81%;height:4.45%;--h:57"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:46.37%;top:45.13%;width:1.20%;height:2.60%;--h:47"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:41.46%;top:47.03%;width:1.99%;height:1.80%;--h:16"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:44.62%;top:58.93%;width:2.50%;height:4.42%;--h:14"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:49.28%;top:37.67%;width:2.56%;height:3.90%;--h:82"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:46.66%;top:23.18%;width:1.68%;height:2.83%;--h:15"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:46.35%;top:21.79%;width:1.63%;height:3.66%;--h:21"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:47.58%;top:32.34%;width:1.84%;height:2.35%;--h:54"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:43.42%;top:28.08%;width:1.16%;height:2.23%;--h:36"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:47.96%;top:31.03%;width:1.38%;height:2.93%;--h:64"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:46.25%;top:50.74%;width:1.79%;height:3.30%;--h:16"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:49.64%;top:35.48%;width:1.39%;height:3.19%;--h:78"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:65.44%;top:34.97%;width:1.81%;height:1.88%;--h:18"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:44.62%;top:38.94%;width:2.10%;height:3.24%;--h:68"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:68.26%;top:28.12%;width:1.12%;height:2.40%;--h:15"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:47.81%;top:33.64%;width:1.49%;height:3.59%;--h:63"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:54.68%;top:30.20%;width:2.27%;height:2.78%;--h:53"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:44.43%;top:24.56%;width:1.43%;height:2.47%;--h:27"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:62.68%;top:22.76%;width:2.26%;height:4.25%;--h:12"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:53.42%;top:27.08%;width:2.78%;height:3.84%;--h:31"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:59.15%;top:23.96%;width:2.38%;height:4.07%;--h:19"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:47.04%;top:34.88%;width:2.82%;height:3.56%;--h:78"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:36.78%;top:59.03%;width:1.88%;height:3.19%;--h:10"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:63.83%;top:34.97%;width:2.14%;height:4.05%;--h:41"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:49.99%;top:33.94%;width:1.70%;height:1.89%;--h:68"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:49.94%;top:50.17%;width:1.31%;height:4.10%;--h:26"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:47.49%;top:35.32%;width:1.50%;height:2.09%;--h:85"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:43.11%;top:36.87%;width:2.64%;height:4.57%;--h:62"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:65.01%;top:28.91%;width:2.54%;height:4.10%;--h:24"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl" style="left:52.17%;top:30.65%;width:1.71%;height:2.83%;--h:61"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:65.67%;top:25.35%;width:1.72%;height:1.85%;--h:17"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:64.75%;top:38.35%;width:1.67%;height:3.13%;--h:31"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:54.04%;top:23.27%;width:2.86%;height:3.97%;--h:26"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:64.85%;top:33.00%;width:1.89%;height:2.12%;--h:17"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:35.39%;top:58.97%;width:2.97%;height:4.07%;--h:10"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:55.54%;top:30.67%;width:2.95%;height:2.42%;--h:38"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:45.68%;top:47.12%;width:2.47%;height:3.54%;--h:26"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:53.57%;top:27.06%;width:2.29%;height:3.00%;--h:26"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:52.14%;top:23.26%;width:2.70%;height:2.65%;--h:17"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:49.05%;top:54.14%;width:1.39%;height:2.63%;--h:13"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:44.14%;top:41.90%;width:2.64%;height:3.03%;--h:55"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:41.60%;top:20.47%;width:2.64%;height:3.78%;--h:12"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:49.88%;top:41.71%;width:2.45%;height:3.99%;--h:79"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:41.38%;top:21.74%;width:2.09%;height:3.25%;--h:12"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:47.68%;top:35.91%;width:2.92%;height:2.82%;--h:80"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:45.53%;top:27.94%;width:2.44%;height:4.54%;--h:37"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:62.11%;top:47.20%;width:1.95%;height:2.69%;--h:22"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw" style="left:50.52%;top:22.72%;width:2.00%;height:4.48%;--h:16"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw cc" style="left:64.26%;top:24.34%;width:1.17%;height:4.22%;--h:14"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box tw gl2" style="left:46.40%;top:38.52%;width:1.12%;height:4.28%;--h:69"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box neonb" style="left:33.40%;top:31.10%;width:3.20%;height:4.40%;--h:30;transform:rotateZ(-10deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="bb sign" style="left:35%;top:33.4%;--z:31"><b>ARCADE</b></div><div class="arch" style="left:55%;top:42.6%;width:2%;height:2.6%"><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(0 * var(--u))) rotateZ(0deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(7 * var(--u))) rotateZ(6deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(14 * var(--u))) rotateZ(12deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(21 * var(--u))) rotateZ(18deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(28 * var(--u))) rotateZ(24deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(35 * var(--u))) rotateZ(30deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(42 * var(--u))) rotateZ(36deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(49 * var(--u))) rotateZ(42deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(56 * var(--u))) rotateZ(48deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(63 * var(--u))) rotateZ(54deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(70 * var(--u))) rotateZ(60deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(77 * var(--u))) rotateZ(66deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box fl" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--h:7;transform:translateZ(calc(84 * var(--u))) rotateZ(72deg)"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div></div><div class="box stand" style="left:14.10%;top:55.30%;width:12.80%;height:0.45%;--h:11"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box stand" style="left:14.10%;top:70.20%;width:12.80%;height:0.45%;--h:11"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box stand" style="left:14.10%;top:55.70%;width:0.45%;height:14.50%;--h:11"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box stand" style="left:26.45%;top:55.70%;width:0.45%;height:14.50%;--h:11"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box flood" style="left:14.20%;top:55.35%;width:0.30%;height:0.50%;--h:30"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box flood" style="left:26.40%;top:55.35%;width:0.30%;height:0.50%;--h:30"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box flood" style="left:14.20%;top:70.15%;width:0.30%;height:0.50%;--h:30"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="box flood" style="left:26.40%;top:70.15%;width:0.30%;height:0.50%;--h:30"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div><div class="live match" id="match" style="left:16.8%;top:59%;width:7.4%;height:8%"><i class="pl t0 gk" style="transform: translate(3.8px, 20.5px);"></i><i class="pl t0" style="transform: translate(16.9px, 9.8px);"></i><i class="pl t0" style="transform: translate(16.9px, 31.2px);"></i><i class="pl t0" style="transform: translate(27.7px, 20.5px);"></i><i class="pl t0" style="transform: translate(38px, 11px);"></i><i class="pl t0" style="transform: translate(38px, 30px);"></i><i class="pl t0" style="transform: translate(47.6px, 20.5px);"></i><i class="pl t1 gk" style="transform: translate(60.2px, 20.5px);"></i><i class="pl t1" style="transform: translate(48.2px, 10px);"></i><i class="pl t1" style="transform: translate(48.2px, 31px);"></i><i class="pl t1" style="transform: translate(35.6px, 20.5px);"></i><i class="pl t1" style="transform: translate(27.1px, 11.2px);"></i><i class="pl t1" style="transform: translate(27.1px, 29.8px);"></i><i class="pl t1" style="transform: translate(18.5px, 20.5px);"></i><i class="ball" style="transform: translate(28.7px, 20.5px);"></i></div><div class="live" id="race"><i class="car" style="--c: #e10600; transform: translate(545px, 260.1px) translate(-50%, -50%) rotate(-62.2deg);"></i><i class="car" style="--c: #f5f5f5; transform: translate(553.1px, 250.6px) translate(-50%, -50%) rotate(-38deg);"></i><i class="car" style="--c: #ff8700; transform: translate(563.9px, 244.6px) translate(-50%, -50%) rotate(-22.7deg);"></i><i class="car" style="--c: #0090ff; transform: translate(575.5px, 241px) translate(-50%, -50%) rotate(-12.6deg);"></i><i class="car" style="--c: #00d2be; transform: translate(587.5px, 239.3px) translate(-50%, -50%) rotate(-4.8deg);"></i><i class="car" style="--c: #ffd700; transform: translate(599.8px, 239.1px) translate(-50%, -50%) rotate(2.7deg);"></i></div><div class="live" id="boats"><i class="boat cargo" style="transform: translate(914.8px, 518px) translate(-50%, -50%) rotate(177.2deg);"></i><i class="boat ferry" style="transform: translate(679.1px, 455.2px) translate(-50%, -50%) rotate(-24.8deg);"></i><i class="boat sail" style="transform: translate(286.6px, 496.9px) translate(-50%, -50%) rotate(178.4deg);"></i><i class="boat sail" style="transform: translate(652.9px, 511.3px) translate(-50%, -50%) rotate(6.5deg);"></i><i class="boat sail" style="transform: translate(193.3px, 515px) translate(-50%, -50%) rotate(-3.8deg);"></i><i class="boat tug" style="transform: translate(427.4px, 466.8px) translate(-50%, -50%) rotate(173.4deg);"></i><i class="boat speed" style="transform: translate(588.4px, 508.8px) translate(-50%, -50%) rotate(-11.3deg);"></i></div></div>
+        <div class="layer" id="pins"><button type="button" class="pin neon" style="left:35%;top:33.3%;--c:#ff4fd8;--z:52" data-q="arcade" aria-pressed="true" aria-label="L’Arcade: Transcendence, Cub3D, So Long"><span class="bd"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10v5M4.5 12.5h5"></path><circle cx="16" cy="11.5" r="1"></circle><circle cx="18.5" cy="14" r="1"></circle></svg></span></button><button type="button" class="pin" style="left:46%;top:79%;--c:#c3a6ff;--z:0" data-q="minishell" aria-pressed="false" aria-label="Minishell"><span class="bd"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M6 9l3 3-3 3M12 15h6"></path></svg></span></button><button type="button" class="pin" style="left:56%;top:44%;--c:#7ee8d6;--z:96" data-q="ragoug" aria-pressed="false" aria-label="Ragoug.com"><span class="bd"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path><circle cx="15.5" cy="8.5" r="1.5"></circle></svg></span></button><button type="button" class="pin" style="left:20%;top:62%;--c:#8ff0a4;--z:16" data-q="coach" aria-pressed="false" aria-label="Soccer coach app"><span class="bd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 7l4 3-1.5 4.5h-5L8 10z"></path><path d="M12 2v5M16 10l5-1M14.5 14.5l3 4.5M9.5 14.5l-3 4.5M8 10l-5-1"></path></svg></span></button><button type="button" class="pin wip" style="left:69%;top:54%;--c:#ffe07a;--z:0" data-q="race" aria-pressed="false" aria-label="Race Engineer"><span class="bd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M3 11.5c3-1.5 6-2 9-2s6 .5 9 2M12 14.5V21"></path></svg></span></button><button type="button" class="pin" style="left:90%;top:15%;--c:#ffd6e5;--z:0" data-q="github" aria-pressed="false" aria-label="GitHub @OSS-42"><span class="bd"><svg viewBox="0 0 24 24"><path d="M9 22l1.5-14h3L15 22z"></path><path d="M8 8h8M10 4h4v4h-4zM12 2v2M4 6l3 1M20 6l-3 1"></path></svg></span></button></div>
+        <div class="layer" id="zones" aria-hidden="true"><span class="zone" style="left:37%;top:38%">Quartier arcade</span><span class="zone" style="left:53%;top:86%">Quais du shell</span><span class="zone" style="left:52%;top:52%;--z:88">Rue des galeries</span><span class="zone" style="left:20%;top:74%">Centre sportif</span><span class="zone" style="left:69%;top:71%">Circuit</span><span class="zone" style="left:90%;top:27%">Pointe du phare</span><span class="zone water" style="left:62%;top:95%">Baie OSS-42</span><span class="zone" style="left:50%;top:33%;--z:95">Centre-ville</span></div>
+      </div>
+      <div class="hud"><strong>OSS-42 Bay</strong><span id="hudq">Quêtes 7/8 terminées</span></div>
+      <div class="haze" aria-hidden="true"></div><p class="hint" id="mapHint" aria-hidden="true">Glissez pour tourner la carte</p>
+    </div>
+    <article class="qcard arcade" id="qcard" aria-live="polite" style="--c: #ff4fd8;"><div class="qc-b qc-top"><div class="qc-h"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10v5M4.5 12.5h5"></path><circle cx="16" cy="11.5" r="1"></circle><circle cx="18.5" cy="14" r="1"></circle></svg></i><div><h3>L’Arcade</h3><small>Quartier arcade · jeu 1/3</small></div></div>
+<div class="qc-tabs" role="group" aria-label="Jeux"><button type="button" data-g="0" aria-pressed="true" style="--c:#ff9ec4"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10v5M4.5 12.5h5"></path><circle cx="16" cy="11.5" r="1"></circle><circle cx="18.5" cy="14" r="1"></circle></svg><span>Transcendence</span></button><button type="button" data-g="1" aria-pressed="false" style="--c:#ffc27a"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"></path><path d="M12 22V12M21 7l-9 5-9-5"></path></svg><span>Cub3D</span></button><button type="button" data-g="2" aria-pressed="false" style="--c:#9fd8ff"><svg viewBox="0 0 24 24"><path d="M5 5h3v2h2V5h4v2h2V5h3v6h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5z"></path></svg><span>So Long</span></button></div></div>
+<div class="qc-shot"><img src="../../img/pong.webp" alt="" width="1000" height="500"><button type="button" class="qc-nav prev" data-gs="-1" aria-label="Jeu précédent">‹</button><button type="button" class="qc-nav next" data-gs="1" aria-label="Jeu suivant">›</button></div>
+<div class="qc-b" style="--c:#ff9ec4"><h4 class="qc-gt">Transcendence</h4><div class="qc-st">✓ Terminée</div><p>Projet final de groupe du cursus 42 : une application web de Pong multijoueur, réalisée en équipe.</p><div class="qc-row"><span>Techno</span><b>React, Three.js</b></div><a class="qc-go" href="https://github.com/OSS-42/14-TRANSCENDENCE" rel="noopener">Ouvrir ↗</a></div></article>
+    <section class="sr" aria-labelledby="qlT"><h2 id="qlT">Tous les projets</h2><ul id="qlist"><li><a href="https://github.com/OSS-42/14-TRANSCENDENCE">Transcendence</a>: Projet final de groupe du cursus 42 : une application web de Pong multijoueur, réalisée en équipe. (React, Three.js)</li><li><a href="https://github.com/OSS-42/10-CUB3D">Cub3D</a>: Avec un autre étudiant, nous avons recréé le campus de 42 Québec en raycasting. (C, raycasting)</li><li><a href="https://github.com/OSS-42/6-SO_LONG">So Long</a>: Mon premier projet graphique solo à 42 : un petit jeu 2D. (C, MiniLibX)</li><li><a href="https://github.com/OSS-42/9-MINISHELL">Minishell</a>: Projet d’équipe : un shell inspiré de bash écrit de zéro. (C, processes, pipes)</li><li><a href="https://ragoug.com/">Ragoug.com</a>: Un site galerie tout simple pour un artiste peintre. (HTML, CSS)</li><li><a href="https://github.com/OSS-42">Soccer coach app</a>: Une application que j’ai créée pour mon coaching au CS Trident.</li><li><a href="https://github.com/OSS-42">Race Engineer</a>: Projet en cours. Plus de détails bientôt.</li><li><a href="https://github.com/OSS-42">GitHub @OSS-42</a>: Tous mes autres projets publics sont ici. (C, C++, TypeScript)</li></ul></section>
+  </div>
+</header><section class="glance band"><div class="wrap figs" id="figs"><div class="fig"><b>7</b><span>projets en vedette</span></div><div class="fig"><b>3</b><span>langages : C, C++, TypeScript</span></div><div class="fig"><b>42</b><span>Québec : tronc commun complété en 2024</span></div></div></section><section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 id="ctT">Développé pour moi, <b>par curiosité.</b></h2>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/ericwursteisen" rel="noopener" id="ctLi">M’écrire sur LinkedIn</a>
+      <a class="btn" id="cv2" href="https://wursteisen.net/CV_EW_FR.pdf">Télécharger le CV (PDF)</a>
+    </div>
+  </div>
+</section></main><footer><div class="wrap"><span id="copy">© 2026 Eric Wursteisen, Québec</span><span id="ftr"></span></div></footer>
+
+<script>window.EW={"side":"dev","lang":"fr","root":"../../","paths":{"en":{"pro":"../../index.html","dev":"../../dev/index.html","coach":"../../coach/index.html"},"fr":{"pro":"../index.html","dev":"index.html","coach":"../coach/index.html"}},"built":"2026-12-08T01:46:18.611Z"};</script>
+<script>
+{
+const CFG = window.EW || {side:'pro',lang:'en',root:'',paths:null};
+const BUILT = CFG.built ? new Date(CFG.built) : new Date();
+const NOW = BUILT.getFullYear() + BUILT.getMonth() / 12;
+const ROOT = CFG.root || '';
+const jobs = [
+ {id:'crakmedia',lv:5,rt:{en:'Head of agility and operational efficiency',fr:'Responsable agilité et efficacité opérationnelle'},win:{en:'New workflows across business units: the organization can now see and steer its value streams.',fr:'De nouveaux workflows dans les unités d’affaires : l’organisation voit et pilote enfin ses flux de valeur.'},co:'Crakmedia',s:2025,e:NOW,d:'2025 –',now:1,
+  en:['I joined Crakmedia as head of agility and operational efficiency.','The mandate is broad: in less than three months I was already in strategy discussions to help reframe the organization’s objectives.','After one year, I had put new workflows in place across the business units, giving us visibility, and therefore better control, over the organization’s value streams.'],
+  fr:['J’ai rejoint Crakmedia comme responsable de l’agilité et de l’efficacité opérationnelle.','La mission est vaste : en moins de 3 mois je discutais déjà stratégie pour aider à reformuler les objectifs organisationnels.','Après 1 an, j’ai mis en place de nouveaux workflows dans les unités d’affaires pour avoir une vue, et donc une meilleure maîtrise, des flux de valeur de l’organisation.']},
+ {id:'alithya',lv:4,rt:{en:'Agile coach and trainer',fr:'Coach agile et formateur'},win:{en:'Raised agile practice in a Quebec ministry, then rolled out training waves for private clients.',fr:'Pratiques agiles renforcées dans un ministère, puis vagues de formation pour des clients privés.'},co:'Alithya',s:2023,e:2025,d:'2023 – 2025',
+  en:['Back to the public sector, working for a ministry of the government of Quebec.','The main goal was to help certain teams improve their agile practices.','I then joined the Origin-A team to support private clients rolling out training waves and setting up agile practices.'],
+  fr:['Retour au public en travaillant pour un ministère du gouvernement du Québec.','L’objectif principal : aider certaines équipes à monter en compétences dans leurs pratiques agiles.','J’ai ensuite rejoint l’équipe Origin-A pour accompagner des clients du privé dans des vagues de formation et la mise en place de pratiques agiles.']},
+ {id:'pragsix',lv:4,rt:{en:'Coach, executive mentor, PMI trainer',fr:'Coach, mentor d’exécutifs, formateur PMI'},win:{en:'Helped Micrologic’s executive team take a new step in its growth; delivered certified PMI training.',fr:'Accompagnement de l’équipe exécutive de Micrologic vers une nouvelle étape de croissance; formations certifiantes PMI données.'},co:'Pragsix',s:2020,e:2023,d:'2020 – 2023',
+  en:['Through various mandates, I continued my coaching journey.','I recruited, coached and mentored people on their way to becoming Scrum Masters.','I also mentored executives so that vision, mission and strategic objectives were aligned and engaging for the rest of the organization.','I delivered certified training for the Project Management Institute after earning the DASSM and DAC certifications myself.','The highlight was working with the executive team of Micrologic to help them take the next step in their growth.'],
+  fr:['À travers différents mandats, j’ai poursuivi mon aventure de coaching.','J’ai recruté, coaché et mentoré des personnes dans leur progression pour devenir Scrum Master.','J’ai également mentoré des exécutifs pour que vision, mission et objectifs stratégiques soient alignés et engageants pour le reste de l’organisation.','J’ai donné des formations certifiantes pour le Project Management Institute après avoir moi-même obtenu les certifications DASSM et DAC.','Le point d’orgue : travailler auprès de l’équipe exécutive de Micrologic pour l’aider à franchir une nouvelle étape de sa croissance.']},
+ {id:'momentum',lv:3,rt:{en:'Remote delivery center, agile coach',fr:'Centre de livraison à distance, coach agile'},win:{en:'Set up a remote delivery center in Tunis that clients relied on to build their products.',fr:'Mise en place d’un centre de livraison à Tunis sur lequel des clients se sont appuyés.'},co:'Momentum Technologies',sh:'Momentum',s:2019,e:2020,d:'2019 – 2020',
+  en:['I took on the challenge of setting up Momentum’s remote development center and making it work.','The objective: help organizations thrive despite the labour shortage in IT.','Clients relied on this delivery center, and our team in Tunis, to develop their products.','I also continued as an agile coach and helped the organization develop its own agility.'],
+  fr:['J’ai relevé le défi de mettre en place et rendre fonctionnel le centre de développement à distance de Momentum.','L’objectif : aider les organisations à prospérer malgré la pénurie de main-d’œuvre en TI.','Des clients se sont appuyés sur ce centre de livraison, et sur l’équipe basée à Tunis, pour développer leurs produits.','J’ai également poursuivi comme coach agile et aidé l’organisation à développer sa propre agilité.']},
+ {id:'facilite',lv:3,rt:{en:'Agile coach',fr:'Coach agile'},win:{en:'Every team delivered faster; Upstream Kanban had a major impact.',fr:'Toutes les équipes ont livré plus vite; l’Upstream Kanban a eu un impact majeur.'},co:'Facilité Informatique / CGI',sh:'Facilité / CGI',s:2017,e:2019,d:'2017 – 2019',
+  en:['I joined Quebec’s strongest agile shop, before its acquisition by CGI.','I coached several teams using Scrum or Kanban, depending on the business unit.','Every team reduced its time to deliver new features.','Through collaboration-focused actions, some teams grew closer, notably a business team based in Mississauga, ON.','The main success was introducing Upstream Kanban, which had a major impact for that team.'],
+  fr:['J’ai rejoint la place forte de l’agilité à Québec, avant son rachat par CGI.','J’ai coaché plusieurs équipes, en Scrum ou en Kanban selon les unités d’affaires.','Toutes les équipes ont réduit leur temps de livraison de nouvelles fonctionnalités.','Grâce à des actions centrées sur la collaboration, certaines équipes se sont rapprochées, notamment une équipe d’affaires basée à Mississauga, ON.','Le succès principal : l’introduction de l’Upstream Kanban, qui a eu un impact majeur pour cette équipe.']},
+ {id:'agileqc',lv:0,rt:{en:'',fr:''},win:{en:'Led partnerships for the Agile Tour, about 1,000 attendees a year.',fr:'Responsable des partenariats de l’Agile Tour, près de 1000 participants par an.'},co:'Agile Québec / Agile Tour',sh:'Agile Québec',s:2016,e:2018,d:'2016 – 2018',side:1,
+  en:['In 2016 I joined the board of Agile Québec, a great way to immerse myself in the agile community of Quebec City and the province, and to build relationships with international speakers.','As a board member I led partnerships, both for the annual plan and for the Agile Tour, a day of talks that draws nearly 1,000 people each year.'],
+  fr:['En 2016, j’ai rejoint le conseil d’administration d’Agile Québec, une belle occasion de m’immerger dans la communauté agile de Québec et de la province, et de tisser des liens avec des conférenciers internationaux.','J’étais responsable des partenariats, pour le plan annuel comme pour l’Agile Tour, une journée de conférences qui attire près de 1000 personnes chaque année.']},
+ {id:'logibec',lv:3,rt:{en:'Scrum Master, change agent',fr:'Scrum Master, agent de changement'},win:{en:'Brought Kanban and Scrum to the whole Quebec City office.',fr:'Kanban et Scrum introduits dans tout le bureau de Québec.'},co:'Logibec',s:2016,e:2017,d:'2016 – 2017',
+  en:['I joined Logibec as a permanent employee, a change from consulting.','Starting as Scrum Master for a single team, I quickly brought Kanban and Scrum to the whole Quebec City office, from development to customer service.','I was also a change agent in Logibec’s transformation toward becoming a Teal organization.'],
+  fr:['J’ai rejoint Logibec comme employé permanent, pour changer de mes expériences de consultant.','D’abord Scrum Master d’une seule équipe, j’ai rapidement introduit Kanban et Scrum dans tout le bureau de Québec, du développement au service à la clientèle.','J’ai aussi été agent de changement dans la transformation de Logibec vers une organisation Teal.']},
+ {id:'nurun',lv:2,rt:{en:'Project manager and Scrum Master',fr:'Chargé de projet et Scrum Master'},win:{en:'Turned around struggling projects and built a team clients praised.',fr:'Redressement de projets en difficulté et une équipe saluée par les clients.'},co:'Nurun / Publicis',s:2014,e:2016,d:'2014 – 2016',
+  en:['As both project manager and Scrum Master, I guided teams on private and public projects.','The challenge: agile teams inside an organization whose reporting was not.','I turned around financially struggling projects.','What I am proudest of: building a core team and an environment where people could grow and support each other. We were self-organized, effective, and had a lot of fun. Client feedback was excellent.'],
+  fr:['Avec deux rôles, gestionnaire de projet et Scrum Master, je guidais des équipes sur des projets au privé et au public.','Le défi : des équipes « agiles » dans une organisation dont la reddition de compte ne l’était pas.','J’ai redressé des projets en difficulté financière.','Ma plus grande fierté : avoir constitué une équipe et un environnement où chacun pouvait grandir et s’entraider. Auto-organisés, efficaces, et beaucoup de plaisir. Les retours clients ont été excellents.']},
+ {id:'fujitsu',lv:1,rt:{en:'Factory manager',fr:'Chef d’usine'},win:{en:'The team was recognized and won several contracts in a row.',fr:'Équipe reconnue, plusieurs contrats décrochés à la suite.'},co:'Fujitsu North America',sh:'Fujitsu',s:2012,e:2014,d:'2012 – 2014',
+  en:['This is when I discovered agility and realized I was not a traditional project manager.','After a public-sector project, I took the reins of a division of the Near Shore Delivery Center.','As factory manager, I let the team find its own solutions to application compatibility issues while I handled budget and schedule.','The team was recognized for its technical efficiency and won several contracts in a row.'],
+  fr:['C’est là que j’ai découvert l’agilité et réalisé que je n’étais pas un chargé de projet traditionnel.','Après un projet dans une organisation publique, j’ai pris les rênes d’une division du Near Shore Delivery Center.','Comme responsable de l’usine, je laissais l’équipe trouver ses propres solutions aux enjeux de compatibilité applicative, et je m’occupais du budget et du calendrier.','L’équipe a été reconnue pour son efficience technique et a décroché plusieurs contrats à la suite.']}
+];
+const LV = {en:['One team','Several teams','Office, business unit','Leadership, whole organizations','Strategy'],fr:['Une équipe','Plusieurs équipes','Bureau, unité d’affaires','Direction, organisations entières','Stratégie']};
+const share = [
+ {s:2016,e:2018,band:1,n:{en:'Agile Québec board',fr:'CA d’Agile Québec'}},
+ {s:2018,dot:1,n:{en:'Talk, Agile Québec monthly',fr:'Conférence, Mensuelle Agile Québec'}},
+ {s:2019,dot:1,n:{en:'Talk, Agile Tour Québec main stage',fr:'Conférence, Agile Tour Québec'}},
+ {s:2022,e:2023,band:1,n:{en:'PMI trainer',fr:'Formateur PMI'}},
+ {s:2022,dot:1,n:{en:'Talk, 42 Québec',fr:'Conférence, 42 Québec'}},
+ {s:2023,dot:1,n:{en:'Talks, 42 Québec',fr:'Conférences, 42 Québec'}},
+ {s:2024,dot:1,n:{en:'Talk, 42 Québec',fr:'Conférence, 42 Québec'}}
+];
+const THEMES = {en:['Themes','Scrum and Kanban','Upstream Kanban','Remote delivery','Executive mentoring','Disciplined Agile','Value streams','Change'],fr:['Thèmes','Scrum et Kanban','Upstream Kanban','Livraison à distance','Mentorat d’exécutifs','Disciplined Agile','Flux de valeur','Changement']};
+const seasons = [['U9M','2024'],['U10M','2025'],['U11M','2026']];
+const ICON = {
+ joy:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>',
+ cube:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/>',
+ term:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 9l3 3-3 3M12 15h6"/>',
+ heart:'<path d="M5 5h3v2h2V5h4v2h2V5h3v6h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5z"/>',
+ frame:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',
+ ball:'<circle cx="12" cy="12" r="10"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 2v5M16 10l5-1M14.5 14.5l3 4.5M9.5 14.5l-3 4.5M8 10l-5-1"/>',
+ wheel:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M3 11.5c3-1.5 6-2 9-2s6 .5 9 2M12 14.5V21"/>',
+ tower:'<path d="M9 22l1.5-14h3L15 22z"/><path d="M8 8h8M10 4h4v4h-4zM12 2v2M4 6l3 1M20 6l-3 1"/>'
+};
+const quests = [
+ {k:'pong',grp:'arcade',ic:'joy',c:'#ff9ec4',x:33,y:31,zone:{en:'Arcade Quarter',fr:'Quartier arcade'},n:'Transcendence',img:'pong',st:'React, Three.js',u:'https://github.com/OSS-42/14-TRANSCENDENCE',d:{en:'Final group project of the 42 cursus: a multiplayer Pong web app, built as a team.',fr:'Projet final de groupe du cursus 42 : une application web de Pong multijoueur, réalisée en équipe.'}},
+ {k:'cub3d',grp:'arcade',ic:'cube',c:'#ffc27a',x:42,y:26,zone:{en:'Arcade Quarter',fr:'Quartier arcade'},n:'Cub3D',img:'cub3d',st:'C, raycasting',u:'https://github.com/OSS-42/10-CUB3D',d:{en:'With another student, we recreated the 42 Québec campus in a raycaster.',fr:'Avec un autre étudiant, nous avons recréé le campus de 42 Québec en raycasting.'}},
+ {k:'solong',grp:'arcade',ic:'heart',c:'#9fd8ff',x:29,y:43,zone:{en:'Arcade Quarter',fr:'Quartier arcade'},n:'So Long',img:'so_long',st:'C, MiniLibX',u:'https://github.com/OSS-42/6-SO_LONG',d:{en:'My first solo graphics project at 42: a small 2D game.',fr:'Mon premier projet graphique solo à 42 : un petit jeu 2D.'}},
+ {k:'minishell',ic:'term',c:'#c3a6ff',x:46,y:79,zone:{en:'Shell Docks',fr:'Quais du shell'},n:'Minishell',img:'minishell',st:'C, processes, pipes',u:'https://github.com/OSS-42/9-MINISHELL',d:{en:'Team project: a bash-like shell written from scratch.',fr:'Projet d’équipe : un shell inspiré de bash écrit de zéro.'}},
+ {k:'ragoug',z:96,ic:'frame',c:'#7ee8d6',x:56,y:44,zone:{en:'Gallery Row',fr:'Rue des galeries'},n:'Ragoug.com',img:'ragoug',st:'HTML, CSS',u:'https://ragoug.com/',d:{en:'A simple gallery website for a painter.',fr:'Un site galerie tout simple pour un artiste peintre.'}},
+ {k:'coach',z:16,ic:'ball',c:'#8ff0a4',x:20,y:62,zone:{en:'Sport Center',fr:'Centre sportif'},n:'Soccer coach app',st:'—',u:'https://github.com/OSS-42',d:{en:'An app I built for my coaching at CS Trident.',fr:'Une application que j’ai créée pour mon coaching au CS Trident.'}},
+ {k:'race',ic:'wheel',c:'#ffe07a',x:69,y:54,wip:1,zone:{en:'Circuit',fr:'Circuit'},n:'Race Engineer',st:'—',u:'https://github.com/OSS-42',d:{en:'Work in progress. More soon.',fr:'Projet en cours. Plus de détails bientôt.'}},
+ {k:'github',ic:'tower',c:'#ffd6e5',x:90,y:15,zone:{en:'Lighthouse Point',fr:'Pointe du phare'},n:'GitHub @OSS-42',img:'github',st:'C, C++, TypeScript',u:'https://github.com/OSS-42',d:{en:'Every other public project lives here.',fr:'Tous mes autres projets publics sont ici.'}}
+];
+const zones = [['Arcade Quarter','Quartier arcade',37,38],['Shell Docks','Quais du shell',53,86],['Gallery Row','Rue des galeries',52,52],['Sport Center','Centre sportif',20,74],['Circuit','Circuit',69,71],['Lighthouse Point','Pointe du phare',90,27],['OSS-42 Bay','Baie OSS-42',62,95,1],['Downtown','Centre-ville',50,33]];
+const ARCADE = {k:'arcade',ic:'joy',c:'#ff4fd8',x:35,y:33.3,z:52,zone:{en:'Arcade Quarter',fr:'Quartier arcade'},n:{en:'The Arcade',fr:'L\u2019Arcade'},d:{en:'Every game I built at 42 lives in this neon building. Browse them below.',fr:'Tous les jeux que j\u2019ai faits à 42 vivent dans cet immeuble au néon. Parcourez-les ci-dessous.'}};
+let quest = 'arcade', gi = 0;
+const pubs = [
+ {p:'LinkedIn',a:[["Série sur le livre « Infinite Game » de Simon Sinek",'FR','https://www.linkedin.com/posts/ericwursteisen_infinitegame-culture-agile-activity-6950437144595247104-Ipn4'],["Le découpage par la pratique",'FR','https://www.linkedin.com/pulse/le-d%C3%A9coupage-par-la-pratique-eric-wursteisen/'],["Multi-compétences et innovation",'FR','https://www.linkedin.com/pulse/multi-comp%C3%A9tences-et-innovation-eric-wursteisen/'],["De Scrum Master à Coach Agile",'FR','https://www.linkedin.com/pulse/de-scrum-master-%C3%A0-coach-agile-eric-wursteisen/'],["Les rencontres Scrum sont superflues ! Parlons-en",'FR','https://www.linkedin.com/pulse/les-rencontres-scrum-sont-superflues-parlons-en-wursteisen-mba-psm/'],["Marie Kondo et charge mentale",'FR','https://www.linkedin.com/pulse/marie-kondo-et-charge-mentale-eric-wursteisen/'],["De chargé de projet à Scrum Master",'FR','https://www.linkedin.com/pulse/de-charg%C3%A9-projets-%C3%A0-scrum-master-eric-wursteisen-mba-psm/'],["Agilité et idéation",'FR','https://www.linkedin.com/pulse/vous-faites-des-concours-pour-vos-id%C3%A9es-ou-start-up-eric/'],["L’agilité pour un entrepreneur",'FR','https://www.linkedin.com/pulse/lagilit%C3%A9-pour-un-entrepreneur-eric-wursteisen-mba-psm/'],["Pourquoi je suis désormais partisan du 1-1-1",'FR','https://www.linkedin.com/pulse/pourquoi-je-suis-d%C3%A9sormais-un-partisan-du-1-1-1-wursteisen-mba-psm/'],["Soyons honnêtes, parlons Scrum !",'FR','https://www.linkedin.com/pulse/soyons-honn%C3%AAtes-et-parlons-scrum-eric-wursteisen-mba-psm/'],["L’agilité est encore plus vieille que vous ne le pensez !",'FR','https://www.linkedin.com/pulse/lagilit%C3%A9-est-encore-plus-vieille-que-vous-ne-le-wursteisen-mba-psm/'],["Trouvez l’erreur !",'FR','https://www.linkedin.com/pulse/trouvez-lerreur-eric-wursteisen-mba-psm/'],["Scrum Master ou Coach Agile ?",'FR','https://www.linkedin.com/pulse/scrum-master-ou-coach-agile-eric-wursteisen-mba-psm/']]},
+ {p:'DZone',a:[["Agile Coaches: Where Does Your Allegiance Lie?",'EN','https://dzone.com/articles/agile-coachs-where-does-your-allegiance-lie'],["Story Splitting in Agile: Practice Makes Perfect?",'EN','https://dzone.com/articles/practicing-story-splitting-in-agile']]},
+ {p:'Medium',a:[["From Project Manager to Scrum Master",'EN','https://medium.com/@eric.wursteisen/from-project-manager-to-scrum-master-4519c8c82638'],["Agility is doomed, but we can still save it!",'EN','https://medium.com/@eric.wursteisen/agility-is-doomed-but-we-can-still-save-it-67e892845af1']]},
+ {p:'Agile Québec',a:[["Ma petite histoire avec Agile Québec",'FR','https://www.agilequebec.ca/fr/pourquoi-agile-quebec/'],["Devrait-on arrêter de parler d’agilité ?",'FR','https://www.agilequebec.ca/fr/devrait-arreter-de-parler-dagilite/']]},
+ {p:'Excellence Agile',a:[["Le changement, c’est difficile !",'FR/EN','https://excellenceagile.com/2018/10/30/le-changement-cest-difficile/'],["Devrait-on créer le Chief Agile Officer ?",'FR','https://excellenceagile.com/2018/08/21/devrait-on-creer-le-chief-agile-officer/'],["Peut-on faire de l’agilité en R&D ?",'FR','https://excellenceagile.com/2018/08/14/peut-on-faire-de-lagilite-en-recherche-et-developpement/'],["Révisons notre utilisation des points d’effort !",'FR','https://excellenceagile.com/2018/03/27/de-lhypocrisie-des-points-de-recits-utilisateurs/']]}
+];
+const talks = [
+ [2024,'Pour un développement optimisé, pensons architecture et découpage','42 Québec'],
+ [2023,'La gestion des conflits','42 Québec'],
+ [2023,'Agile 101','42 Québec'],
+ [2022,'Agile 101','42 Québec'],
+ [2019,'L’agilité de haut vol : surveillez les bons indicateurs (avec Jean-Romain Cordier)','Agile Tour Québec, main stage','https://www.youtube.com/watch?v=A1uy_CWTphQ'],
+ [2018,'L’agilité de haut vol : surveillez les bons indicateurs (avec Guy LaRochelle)','Mensuelle Agile Québec','https://www.slideshare.net/EricWursteisen/lagilit-de-haut-vol-surveillez-les-bons-indicateurs-125115947']
+];
+const edu = [
+ ['2024','42 Québec',{en:'Common Core completed: C, C++ and TypeScript.',fr:'Tronc commun complété : C, C++ et TypeScript.'}],
+ ['2022–24','PMI, Disciplined Agile',{en:'DAVSC, DAC and DASSM certifications.',fr:'Certifications DAVSC, DAC et DASSM.'}],
+ ['2008','Université Laval',{en:'MBA, international management.',fr:'MBA, gestion internationale des entreprises.'}],
+ ['2006','ESIEE Management',{en:'Master’s in innovation management, biotechnology and bioinformatics.',fr:'Maîtrise en management de l’innovation, biotechnologies et bio-informatique.'}]
+];
+const T = {
+ en:{links:['About','Experience','Writing','Talks','Projects'],role:'Strategic advisor, business agility coach and mentor, developer.',
+  tldr:'Head of agility and operational efficiency at Crakmedia. Fourteen years helping Quebec organizations see and improve how value flows, from delivery teams to the executive table.',
+  cv:'Download CV (PDF, FR)',sides:['Professional','Developer','Soccer coach'],sh:['Pro','Dev','Soccer'],dvSee:'See the projects',hud:(d,n)=>`Quests ${d}/${n} complete`,done:'Completed',wip:'In progress',stack:'Stack',open:'Open',zoneL:'Zone',coSee:'About my coaching',coCert:'Certified coach, CS Trident',boardL:'Seasons at CS Trident: U9M in 2024, U10M in 2025, U11M in 2026',ctx:{pro:'Let’s talk <b>flow, teams and strategy.</b>',dev:'Built for myself, <b>out of curiosity.</b>',coach:'See you <b>on the pitch.</b>'},
+  side:{pro:{links:['About','Experience','Writing','Talks'],ids:['about','experience','writing','talks']},dev:{links:['Map'],ids:['map-wrap'],role:'Developer, 42 Québec graduate of the Common Core.',tldr:'I went back to school at 42 to write code myself: C, C++ and TypeScript, from a bash-like shell to a 3D raycaster and a multiplayer Pong.',figs:[[7,'featured projects'],[3,'languages: C, C++, TypeScript'],[42,'Québec: Common Core completed in 2024']]},coach:{links:['Soccer'],ids:['soccer'],role:'Soccer coach, S3 certified, CS Trident in Quebec City.',tldr:'Three seasons coaching boys at CS Trident, from U9 to U11 today. Same job as my day job, really: help a team learn to play together.',figs:[[3,'seasons at CS Trident'],['S3','coaching certification'],['U11M','current team']]}},
+  coT:'Soccer coach at CS Trident',coL:'Coaching young players is team coaching at its most honest: short feedback loops, clear roles, and progress you can see every week.',facts:[['S3','Coaching certification'],['CS Trident','Club, Quebec City'],['U9M to U11M','Three seasons, boys'],['Coach app','An app I built for my coaching']],nowTag:'Now',arcT:'From one team to the strategy table',arcK:'Scope of influence, role by role, on a real time scale.',shareL:'Giving back',talkK:'Talk',now2:'now',
+  figs:[[NOW-2012|0,'years in tech leadership'],[NOW-2016|0,'years as an agile coach'],[0,'published articles'],[talks.length,'talks and workshops']],
+  aboutT:'About',eduT:'Education',bio:['Before 2012, I helped entrepreneurs establish their business models.','When I started as an IT project manager, it was obvious I wasn’t the traditional kind. I quickly progressed and became an agile coach in 2016.','Today I lead agility and operational efficiency at Crakmedia, and at this stage of my career I love to share what I know, through coaching, mentoring, writing and talks.'],
+  xpT:'Experience',xpL:'From factory manager to head of agility: the thread is helping teams organize themselves and deliver.',now:'Now',
+  wrT:'Writing',wrL:'Mostly in French, increasingly in English: experiences, questions and lessons from the field.',
+  tkT:'Talks',tkL:'From time to time I switch to presentation mode, with conference talks and lunch-and-learns. Talks are in French.',watch:'Watch',slides:'Slides',
+  ctT:'Let’s talk <b>flow, teams and strategy.</b>',ctLi:'Message me on LinkedIn',ftr:'',lang:'FR',langL:'Passer en français'},
+ fr:{links:['À propos','Expérience','Écrits','Conférences','Projets'],role:'Conseiller stratégique, coach et mentor en agilité d’affaires, développeur.',
+  tldr:'Responsable de l’agilité et de l’efficacité opérationnelle chez Crakmedia. Quatorze ans à aider des organisations québécoises à voir et améliorer leurs flux de valeur, des équipes de livraison jusqu’à la direction.',
+  cv:'Télécharger le CV (PDF)',sides:['Professionnel','Développeur','Entraîneur soccer'],sh:['Pro','Dév','Soccer'],dvSee:'Voir les projets',hud:(d,n)=>`Quêtes ${d}/${n} terminées`,done:'Terminée',wip:'En cours',stack:'Techno',open:'Ouvrir',zoneL:'Zone',coSee:'Mon coaching',coCert:'Entraîneur certifié, CS Trident',boardL:'Saisons au CS Trident : U9M en 2024, U10M en 2025, U11M en 2026',ctx:{pro:'Parlons <b>flux, équipes et stratégie.</b>',dev:'Développé pour moi, <b>par curiosité.</b>',coach:'On se voit <b>sur le terrain.</b>'},
+  side:{pro:{links:['À propos','Expérience','Écrits','Conférences'],ids:['about','experience','writing','talks']},dev:{links:['Carte'],ids:['map-wrap'],role:'Développeur, tronc commun de 42 Québec complété.',tldr:'Je suis retourné à l\u2019école à 42 pour coder moi-même : C, C++ et TypeScript, d\u2019un shell inspiré de bash à un moteur de raycasting et un Pong multijoueur.',figs:[[7,'projets en vedette'],[3,'langages : C, C++, TypeScript'],[42,'Québec : tronc commun complété en 2024']]},coach:{links:['Soccer'],ids:['soccer'],role:'Entraîneur de soccer certifié S3, CS Trident à Québec.',tldr:'Trois saisons à entraîner des garçons au CS Trident, du U9 jusqu\u2019au U11 aujourd\u2019hui. Au fond, le même métier que le jour : aider une équipe à jouer ensemble.',figs:[[3,'saisons au CS Trident'],['S3','certification d\u2019entraîneur'],['U11M','équipe actuelle']]}},
+  coT:'Entraîneur de soccer au CS Trident',coL:'Entraîner de jeunes joueurs, c\u2019est du coaching d\u2019équipe à l\u2019état pur : boucles de rétroaction courtes, rôles clairs et progrès visibles chaque semaine.',facts:[['S3','Certification d\u2019entraîneur'],['CS Trident','Club, Québec'],['U9M à U11M','Trois saisons, garçons'],['App coach','Une application que j’ai créée pour mon coaching']],nowTag:'Actuel',arcT:'D’une équipe à la table stratégique',arcK:'Portée d’influence, poste par poste, sur une vraie échelle de temps.',shareL:'Redonner',talkK:'Conférence',now2:'aujourd’hui',
+  figs:[[NOW-2012|0,'ans de leadership en TI'],[NOW-2016|0,'ans comme coach agile'],[0,'articles publiés'],[talks.length,'conférences et ateliers']],
+  aboutT:'À propos',eduT:'Formation',bio:['Avant 2012, j’aidais les entrepreneurs à établir leurs modèles d’affaires.','Quand j’ai commencé comme chef de projet informatique, il était évident que je n’étais pas du genre traditionnel. J’ai rapidement progressé et suis devenu coach agile dès 2016.','Aujourd’hui je dirige l’agilité et l’efficacité opérationnelle chez Crakmedia et, à ce stade de ma carrière, j’aime partager mes connaissances : coaching, mentorat, écriture et conférences.'],
+  xpT:'Expérience',xpL:'De responsable d’usine à responsable de l’agilité : le fil conducteur, aider les équipes à s’organiser et à livrer.',now:'Actuel',
+  wrT:'Écrits',wrL:'Surtout en français, de plus en plus en anglais : expériences, questionnements et leçons du terrain.',
+  tkT:'Conférences',tkL:'De temps à autre, je passe en mode présentation : conférences et dîners-causeries.',watch:'Voir',slides:'Diapos',
+  ctT:'Parlons <b>flux, équipes et stratégie.</b>',ctLi:'M’écrire sur LinkedIn',ftr:'',lang:'EN',langL:'Switch to English'}
+};
+const SIDES = ['pro','dev','coach'];
+const side = CFG.side;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DUMMY = document.createElement('div');
+const $ = id => document.getElementById(id) || DUMMY;
+const START = 2012, SPAN = NOW - START;
+const nArticles = pubs.reduce((n, p) => n + p.a.length, 0);
+const lang = CFG.lang;
+const other = lang === 'en' ? 'fr' : 'en';
+const href = (l, k) => CFG.paths ? CFG.paths[l][k] : '#';
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  const sd = t.side[side];
+  document.body.dataset.side = side;
+  $('sides').innerHTML = SIDES.map((k, i) => `<a href="${href(lang, k)}"${k === side ? ' aria-current="page"' : ''}><span class="lg-l">${t.sides[i]}</span><span class="sh">${t.sh[i]}</span></a>`).join('');
+  $('links').innerHTML = sd.links.map((l, i) => `<a href="#${sd.ids[i]}">${l}</a>`).join('');
+  $('role').textContent = t.role; $('tldr').textContent = t.tldr;
+  $('dvRole').textContent = t.side.dev.role; $('dvTldr').textContent = t.side.dev.tldr; drawQuests(t);
+  $('coRole').textContent = t.side.coach.role; $('coTldr').textContent = t.side.coach.tldr; $('coSee').textContent = t.coSee; $('coCert').textContent = t.coCert;
+  drawBoard(t);
+  ['coT','coL'].forEach(k => $(k).textContent = t[k]);
+  $('facts').innerHTML = t.facts.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('');
+  ['cv','aboutT','eduT','xpT','xpL','wrT','wrL','tkT','tkL','ctLi','ftr'].forEach(k => $(k).textContent = t[k]);
+  $('cv2').textContent = t.cv; $('ctT').innerHTML = t.ctx[side];
+  $('lang').textContent = t.lang; $('lang').setAttribute('aria-label', t.langL); $('lang').setAttribute('href', href(other, side)); $('lang').setAttribute('hreflang', other); $('lang').setAttribute('lang', other);
+  $('copy').textContent = `\u00a9 ${BUILT.getFullYear()} Eric Wursteisen, Qu\u00e9bec`;
+  drawArc(t);
+  $('figs').innerHTML = (sd.figs || t.figs).map(([n, l], i) => `<div class="fig"><b>${side === 'pro' && i === 2 ? nArticles : n}</b><span>${l}</span></div>`).join('');
+  $('bio').innerHTML = t.bio.map(p => `<p>${esc(p)}</p>`).join('');
+  $('edu').innerHTML = edu.map(([y, s, d]) => `<li><span class="yr">${y}</span><div><strong>${esc(s)}</strong><span>${esc(d[lang])}</span></div></li>`).join('');
+  $('jobs').innerHTML = jobs.map(j => {
+    const [lead, ...rest] = j[lang];
+    return `<article class="job${j.now ? ' current' : ''}" id="job-${j.id}"><div class="when">${j.d}</div><div><h3>${esc(j.co)}${j.now ? `<span class="tag">${t.now}</span>` : ''}</h3>${j.win ? `<p class="win">${esc(j.win[lang])}</p>` : ''}<p class="lead">${esc(lead)}</p>${rest.map(p => `<p class="more">${esc(p)}</p>`).join('')}</div></article>`;
+  }).join('');
+  $('pubs').innerHTML = pubs.map(p => `<div class="plat"><h3>${esc(p.p)}</h3><ul>${p.a.map(([ti, lg, u]) => `<li><a href="${esc(u)}" rel="noopener"><span class="t">${esc(ti)}</span><span class="lg">${lg}</span></a></li>`).join('')}</ul></div>`).join('');
+  $('tlist').innerHTML = talks.map(([y, ti, v, u]) => `<li><span class="yr">${y}</span><div>${esc(ti)}<span class="venue">${esc(v)}${u ? ` · <a href="${esc(u)}" rel="noopener">${u.includes('youtube') ? t.watch : t.slides}</a>` : ''}</span></div></li>`).join('');
+}
+function drawArc(t) {
+  const Y0 = 2012, cols = 15, col = y => Math.min(cols + 1, Math.max(1, Math.floor(y) - Y0 + 1));
+  const steps = jobs.filter(j => j.lv).slice().sort((a, b) => a.s - b.s);
+  const yrs = j => `${Math.floor(j.s)}\u2013${j.now ? t.now2 : Math.floor(j.e)}`;
+  const li = steps.map(j => { const c0 = col(j.s), c1 = j.now ? cols + 1 : col(j.e); return `<li class="l${j.lv}${c1 - c0 < 2 ? ' n1' : ''}" style="--c0:${c0};--c1:${c1};--r0:${6 - j.lv}"><a href="#job-${j.id}"><b>${esc(j.sh || j.co)}</b><span class="rt">${esc(j.rt[lang])}</span></a><span class="yr">${yrs(j)}</span><span class="lv">${esc(LV[lang][j.lv - 1])}</span></li>`; }).join('');
+  const axis = LV[lang].slice().reverse().map(l => `<span>${esc(l)}</span>`).join('');
+  let ya = ''; for (let y = Y0; y < Y0 + cols; y++) ya += `<span>${y}</span>`;
+  const sh = share.map(x => x.band ? `<li class="band" style="--c0:${col(x.s)};--c1:${col(x.e) + 1}">${esc(x.n[lang])} <span class="sr">${x.s}\u2013${x.e}</span></li>` : `<li class="dot" style="--c0:${col(x.s)};--c1:${col(x.s) + 1}" title="${esc(x.n[lang])}"><span>${x.s} ${esc(x.n[lang])}</span></li>`).join('');
+  $('arc').innerHTML = `<div class="arc-head"><h2 id="arcT">${esc(t.arcT)}</h2><p>${esc(t.arcK)}</p></div><div class="arc-grid"><div class="lv-axis" aria-hidden="true">${axis}</div><ol class="steps">${li}</ol><div class="yaxis" aria-hidden="true">${ya}</div><div class="share"><span>${esc(t.shareL)}</span><ol>${sh}</ol><div class="key" aria-hidden="true"><i></i>${esc(t.talkK)}</div></div></div><ul class="themes">${THEMES[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+}
+function drawMap() { /* the island is a prerendered aerial texture: img/aerial.webp (built by aerial.html) */ }
+function drawQuests(t) {
+  const done = quests.filter(q => !q.wip).length;
+  $('hudq').textContent = t.hud(done, quests.length);
+  const ico = k => `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+  const nm = q => typeof q.n === 'string' ? q.n : q.n[lang];
+  const games = quests.filter(q => q.grp === 'arcade');
+  $('qlT').textContent = lang === 'fr' ? 'Tous les projets' : 'All projects';
+  $('qlist').innerHTML = quests.map(q => `<li><a href="${q.u}">${esc(q.n)}</a>: ${esc(q.d[lang])}${q.st !== '—' ? ' (' + esc(q.st) + ')' : ''}</li>`).join('');
+  const spots = [ARCADE, ...quests.filter(q => !q.grp)];
+  $('pins').innerHTML = spots.map(q => `<button type="button" class="pin${q.wip ? ' wip' : ''}${q.k === 'arcade' ? ' neon' : ''}" style="left:${q.x}%;top:${q.y}%;--c:${q.c};--z:${q.z || 0}" data-q="${q.k}" aria-pressed="${q.k === quest}" aria-label="${esc(nm(q))}${q.k === 'arcade' ? ': ' + games.map(g => g.n).join(', ') : ''}"><span class="bd">${ico(q.ic)}</span></button>`).join('');
+  $('zones').innerHTML = zones.map(z => `<span class="zone${z[4] ? ' water' : ''}" style="left:${z[2]}%;top:${z[3]}%${z[0] === 'Downtown' ? ';--z:95' : z[0] === 'Gallery Row' ? ';--z:88' : ''}">${lang === 'fr' ? z[1] : z[0]}</span>`).join('');
+  const c = $('qcard');
+  if (quest === 'arcade') {
+    gi = (gi + games.length) % games.length; const q = games[gi];
+    c.style.setProperty('--c', ARCADE.c); c.classList.add('arcade');
+    c.innerHTML = `<div class="qc-b qc-top"><div class="qc-h"><i>${ico('joy')}</i><div><h3>${esc(nm(ARCADE))}</h3><small>${esc(ARCADE.zone[lang])} · ${lang === 'fr' ? 'jeu' : 'game'} ${gi + 1}/${games.length}</small></div></div>
+<div class="qc-tabs" role="group" aria-label="${lang === 'fr' ? 'Jeux' : 'Games'}">${games.map((g, i) => `<button type="button" data-g="${i}" aria-pressed="${i === gi}" style="--c:${g.c}">${ico(g.ic)}<span>${esc(g.n)}</span></button>`).join('')}</div></div>
+<div class="qc-shot">${q.img ? `<img src="${ROOT}img/${q.img}.webp" alt="" width="1000" height="500">` : ''}<button type="button" class="qc-nav prev" data-gs="-1" aria-label="${lang === 'fr' ? 'Jeu précédent' : 'Previous game'}">‹</button><button type="button" class="qc-nav next" data-gs="1" aria-label="${lang === 'fr' ? 'Jeu suivant' : 'Next game'}">›</button></div>
+<div class="qc-b" style="--c:${q.c}"><h4 class="qc-gt">${esc(q.n)}</h4><div class="qc-st">✓ ${t.done}</div><p>${esc(q.d[lang])}</p>${q.st && q.st !== '—' ? `<div class="qc-row"><span>${t.stack}</span><b>${esc(q.st)}</b></div>` : ''}<a class="qc-go" href="${esc(q.u)}" rel="noopener">${t.open} ↗</a></div>`;
+    return;
+  }
+  const q = quests.find(x => x.k === quest);
+  c.classList.remove('arcade'); c.style.setProperty('--c', q.c);
+  c.innerHTML = `${q.img ? `<img src="${ROOT}img/${q.img}.webp" alt="" width="1000" height="500">` : ''}<div class="qc-b"><div class="qc-h"><i>${ico(q.ic)}</i><div><h3>${esc(q.n)}</h3><small>${esc(q.zone[lang])}</small></div></div><div class="qc-st${q.wip ? ' wip' : ''}">${q.wip ? '◌ ' + t.wip : '✓ ' + t.done}</div><p>${esc(q.d[lang])}</p>${q.st && q.st !== '—' ? `<div class="qc-row"><span>${t.stack}</span><b>${esc(q.st)}</b></div>` : ''}<a class="qc-go" href="${esc(q.u)}" rel="noopener">${t.open} ↗</a></div>`;
+}
+function drawBoard(t) {
+  const W = 600, H = 380, L = 'stroke="#ffffffd0" stroke-width="3" fill="none"';
+  const pts = [[150, 260], [300, 150], [470, 200]];
+  let g = `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" ${L}/><line x1="${W / 2}" y1="10" x2="${W / 2}" y2="${H - 10}" ${L}/><circle cx="${W / 2}" cy="${H / 2}" r="52" ${L}/><circle cx="${W / 2}" cy="${H / 2}" r="3" fill="#fff"/>`;
+  g += `<rect x="10" y="${H / 2 - 90}" width="90" height="180" ${L}/><rect x="${W - 100}" y="${H / 2 - 90}" width="90" height="180" ${L}/><rect x="10" y="${H / 2 - 45}" width="36" height="90" ${L}/><rect x="${W - 46}" y="${H / 2 - 45}" width="36" height="90" ${L}/>`;
+  g += `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c6f432"/></marker></defs>`;
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1]; g += `<path d="M${a[0] + 30} ${a[1] - 8} Q${(a[0] + b[0]) / 2} ${Math.min(a[1], b[1]) - 60} ${b[0] - 32} ${b[1] - 6}" stroke="#c6f432" stroke-width="4" stroke-dasharray="10 8" fill="none" marker-end="url(#ar)"/>`; }
+  pts.forEach(([x, y], i) => g += `<ellipse cx="${x}" cy="${y}" rx="26" ry="10" fill="#0b3d2266"/>`);
+  $('pitchsvg').innerHTML = g;
+  const gy = (H / 2 - 32) / H * 100, gh = 64 / H * 100, gw = 12 / W * 100;
+  $('goals').innerHTML = [[-gw + 10 / W * 100, 'left'], [100 - 10 / W * 100, 'right']].map(([x]) => box('goal', x, gy, gw, gh, 30)).join('');
+  $('tokens').innerHTML = pts.map(([x, y], i) => { const now = i === pts.length - 1; const [u, yr] = seasons[i]; return `<div class="bb tok${now ? ' now' : ''}" style="left:${(x / W * 100).toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%"><b>${u}</b><span>${yr}${now ? ' · ' + t.nowTag : ''}</span></div>`; }).join('');
+  $('board').setAttribute('aria-label', t.boardL);
+}
+function box(cls, x, y, w, h, z, tf) { return `<div class="box ${cls}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${w.toFixed(2)}%;height:${h.toFixed(2)}%;--h:${z}${tf ? ';' + tf : ''}"><i class="bk"></i><i class="wl"></i><i class="el"></i><i class="fr"></i><i class="rf"></i></div>`; }
+function drawTowers() {
+  let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  const avoid = [ARCADE, ...quests.filter(q => !q.grp)].map(q => [q.x, q.y]);
+  let h = '', n = 0;
+  for (let k = 0; k < 900 && n < 70; k++) {
+    const x = 31 + rnd() * 38, y = 20 + rnd() * 40, w = 1.1 + rnd() * 1.9, d = 1.8 + rnd() * 2.8;
+    if (avoid.some(([a, b]) => Math.abs(a - x) < 6 && y - b < 16 && b - y < 13)) continue;
+    const dc = Math.hypot((x - 51) / 12, (y - 37) / 10), core = Math.exp(-dc * dc);
+    if (rnd() > .25 + core) continue;
+    const z = Math.round(6 + 85 * core * (.55 + rnd() * .6) + rnd() * 8);
+    h += box('tw' + (z > 38 ? (rnd() < .6 ? ' gl' : ' gl2') : (rnd() < .5 ? ' cc' : '')), x, y, w, d, z); n++;
+  }
+  // landmarks: neon arcade, twisting gallery tower, stadium rim and floodlights
+  const R10 = 'transform:rotateZ(-10deg)';
+  h += box('neonb', 33.4, 31.1, 3.2, 4.4, 30, R10) + `<div class="bb sign" style="left:35%;top:33.4%;--z:31"><b>ARCADE</b></div>`;
+  let fl = ''; for (let i = 0; i < 13; i++) fl += box('fl', 0, 0, 100, 100, 7, `transform:translateZ(calc(${i * 7} * var(--u))) rotateZ(${i * 6}deg)`);
+  h += `<div class="arch" style="left:55%;top:42.6%;width:2%;height:2.6%">${fl}</div>`;
+  h += box('stand', 14.1, 55.3, 12.8, .45, 11) + box('stand', 14.1, 70.2, 12.8, .45, 11) + box('stand', 14.1, 55.7, .45, 14.5, 11) + box('stand', 26.45, 55.7, .45, 14.5, 11);
+  [[14.3, 55.5], [26.5, 55.5], [14.3, 70.3], [26.5, 70.3]].forEach(([fx, fy]) => h += box('flood', fx - .1, fy - .15, .3, .5, 30));
+  h += `<div class="live match" id="match" style="left:16.8%;top:59%;width:7.4%;height:8%"></div><div class="live" id="race"></div><div class="live" id="boats"></div>`;
+  $('towers').innerHTML = h;
+  $('mapHint').textContent = lang === 'fr' ? 'Glissez pour tourner la carte' : 'Drag to turn the map';
+}
+function liveMap() {
+  const plane = $('plane'), mEl = $('match'), rEl = $('race'), bEl = $('boats');
+  if (!plane.offsetWidth || mEl === DUMMY) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const sample = (d, n, dx = 0, dy = 0) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); const L = p.getTotalLength(); return Array.from({ length: n + 1 }, (_, i) => { const q = p.getPointAtLength(L * i / n); return [q.x + dx, q.y + dy]; }); };
+  const at = (pts, f) => { const n = pts.length - 1, t = Math.min(n - 1e-6, Math.max(0, f * n)), i = Math.floor(t), k = t - i, a = pts[i], b = pts[i + 1]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.3]; };
+  let PW = 0, PH = 0, MW = 0, MH = 0; const size = () => { PW = plane.offsetWidth; PH = plane.offsetHeight; MW = mEl.offsetWidth; MH = mEl.offsetHeight; }; size();
+  if (window.ResizeObserver) new ResizeObserver(size).observe(plane);
+  const put = (el, x, y, r) => { el.style.transform = `translate(${(x / 1000 * PW).toFixed(1)}px,${(y / 600 * PH).toFixed(1)}px) translate(-50%,-50%) rotate(${r.toFixed(1)}deg)`; };
+  // race
+  const track = sample('M690 330C700 300 760 295 790 310C815 322 812 345 790 352C770 358 780 380 810 385C840 390 845 420 815 428C770 440 700 430 685 405C672 385 684 350 690 330Z', 400, -60, -25);
+  const cars = ['#e10600', '#f5f5f5', '#ff8700', '#0090ff', '#00d2be', '#ffd700'].map((c, i) => ({ c, s: i * .028, v: .052 + i * .0011, ph: i }));
+  rEl.innerHTML = cars.map(c => `<i class="car" style="--c:${c.c}"></i>`).join(''); const carEls = [...rEl.children];
+  // boats: [route, seconds per leg, kind, mode]
+  const routes = [
+    [sample('M1060 600C860 610 660 590 535 553', 120), 46, 'cargo', 'pp'],
+    [sample('M520 560C700 605 990 480 968 270C955 175 935 135 912 112', 160), 34, 'ferry', 'pp'],
+    [sample('M240 588C300 600 380 598 420 584C380 572 300 572 240 588Z', 120), 40, 'sail', 'loop'],
+    [sample('M720 586C780 600 850 596 880 578C840 566 770 568 720 586Z', 120), 36, 'sail', 'loop'],
+    [sample('M90 560C120 590 190 600 230 596C200 580 130 574 90 560Z', 120), 30, 'sail', 'loop'],
+    [sample('M470 548C500 566 548 566 560 548C540 538 490 536 470 548Z', 80), 16, 'tug', 'loop'],
+    [sample('M600 600C760 590 900 520 985 410', 120), 9, 'speed', 'pp']];
+  bEl.innerHTML = routes.map(r => `<i class="boat ${r[2]}"></i>`).join(''); const boatEls = [...bEl.children];
+  // match: 7 v 7, pitch coords 0..1
+  const HOME = [[.06, .5], [.25, .22], [.25, .78], [.42, .5], [.58, .25], [.58, .75], [.72, .5]];
+  const pl = []; [0, 1].forEach(tm => HOME.forEach(([hx, hy], i) => pl.push({ tm, i, hx: tm ? 1 - hx : hx, hy, x: tm ? 1 - hx : hx, y: hy })));
+  mEl.innerHTML = pl.map(p => `<i class="pl t${p.tm}${p.i === 0 ? ' gk' : ''}"></i>`).join('') + '<i class="ball"></i>'; const plEls = [...mEl.children]; const ballEl = plEls.pop();
+  const ball = { x: .5, y: .5, vx: 0, vy: 0, own: null, hold: 0 };
+  const kick = (tm) => { ball.x = .5; ball.y = .5; ball.vx = ball.vy = 0; ball.own = pl.find(p => p.tm === tm && p.i === 3); ball.hold = .6; };
+  kick(0);
+  const stepMatch = dt => {
+    const atk = ball.own ? ball.own.tm : null, bx = ball.x;
+    pl.forEach(p => { if (p === ball.own) return; const dir = p.tm ? -1 : 1;
+      let tx = p.i === 0 ? p.hx : Math.min(.95, Math.max(.05, p.hx + (bx - .5) * .55 + (atk === p.tm ? .08 * dir : -.04 * dir))), ty = p.i === 0 ? .5 + (ball.y - .5) * .3 : p.hy + (ball.y - p.hy) * .25;
+      p.tx = tx; p.ty = ty; });
+    [0, 1].forEach(tm => { if (ball.own && ball.own.tm === tm) return; let best = null, bd = 9; pl.forEach(p => { if (p.tm !== tm || p.i === 0) return; const d = Math.hypot(p.x - ball.x, p.y - ball.y); if (d < bd) { bd = d; best = p; } }); if (best) { best.tx = ball.x; best.ty = ball.y; } });
+    pl.forEach(p => { if (p === ball.own) return; const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = .16 * dt; if (d > 1e-3) { const m = Math.min(1, sp / d); p.x += dx * m; p.y += dy * m; } });
+    if (ball.own) { const o = ball.own, dir = o.tm ? -1 : 1; o.x = Math.min(.97, Math.max(.03, o.x + dir * .09 * dt)); o.y += (.5 - o.y) * .2 * dt; ball.x = o.x + dir * .015; ball.y = o.y; ball.hold -= dt;
+      const opp = pl.find(p => p.tm !== o.tm && Math.hypot(p.x - o.x, p.y - o.y) < .03);
+      if (opp && Math.random() < 1.5 * dt) { ball.own = opp; ball.hold = .5; return; }
+      if ((dir > 0 ? o.x > .8 : o.x < .2) && ball.hold < 0) { const gy = .5 + (Math.random() - .5) * .16; ball.own = null; ball.vx = dir * .9; ball.vy = (gy - ball.y) * 2.2; return; }
+      if (ball.hold < 0 && Math.random() < .9 * dt) { const mates = pl.filter(p => p.tm === o.tm && p !== o && p.i > 0 && (p.x - o.x) * dir > -.1); const m = mates[(Math.random() * mates.length) | 0]; if (m) { const d = Math.hypot(m.x - ball.x, m.y - ball.y); ball.own = null; ball.vx = (m.x - ball.x) / d * .6; ball.vy = (m.y - ball.y) / d * .6; } } }
+    else { ball.x += ball.vx * dt; ball.y += ball.vy * dt; ball.vx *= 1 - .9 * dt; ball.vy *= 1 - .9 * dt;
+      if (ball.y < .02 || ball.y > .98) { ball.vy *= -1; ball.y = Math.min(.98, Math.max(.02, ball.y)); }
+      if (ball.x < 0 || ball.x > 1) { const goal = Math.abs(ball.y - .5) < .1; if (goal) { kick(ball.x > 1 ? 1 : 0); return; } ball.vx *= -1; ball.x = Math.min(1, Math.max(0, ball.x)); }
+      const gk = pl.find(p => Math.hypot(p.x - ball.x, p.y - ball.y) < .028); if (gk) { ball.own = gk; ball.hold = .4; } }
+  };
+  const drawMatch = () => { pl.forEach((p, i) => plEls[i].style.transform = `translate(${(p.x * MW).toFixed(1)}px,${(p.y * MH).toFixed(1)}px)`); ballEl.style.transform = `translate(${(ball.x * MW).toFixed(1)}px,${(ball.y * MH).toFixed(1)}px)`; };
+  let T0 = 0, run = true, last = 0, acc = 0;
+  const frame = now => { if (!run) return; const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; T0 += dt;
+    stepMatch(dt); acc += dt; if (acc < 1 / 31) { requestAnimationFrame(frame); return; } acc = 0; drawMatch();
+    cars.forEach((c, i) => { c.s = (c.s + (c.v + .004 * Math.sin(T0 * .7 + c.ph)) * dt) % 1; const [x, y, r] = at(track, c.s); put(carEls[i], x, y, r); });
+    routes.forEach(([pts, sec, kind, mode], i) => { let f = (T0 / sec + i * .37) % (mode === 'pp' ? 2 : 1), back = false; if (mode === 'pp') { if (f > 1) { f = 2 - f; back = true; } f = f < .08 ? 0 : f > .92 ? 1 : (f - .08) / .84; } const [x, y, r] = at(pts, f); put(boatEls[i], x, y, r + (back ? 180 : 0)); });
+    requestAnimationFrame(frame); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { T0 = 7; frame(performance.now()); run = false; return; }
+  if (window.IntersectionObserver) new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; last = 0; requestAnimationFrame(frame); } run = v; }).observe($('map'));
+  requestAnimationFrame(frame);
+}
+function stage3d(el, plane, W, still) {
+  const fit = () => el.style.setProperty('--u', (plane.offsetWidth / W).toFixed(4) + 'px');
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(plane);
+  if (still) return;
+  const cs = getComputedStyle(el), base = { t: parseFloat(cs.getPropertyValue('--tilt')), y: parseFloat(cs.getPropertyValue('--yaw')) };
+  let st = null, cur = { ...base };
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; st = { x: e.clientX, y: e.clientY, t: cur.t, yw: cur.y }; el.classList.add('drag'); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (!st) return;
+    cur.y = Math.max(-22, Math.min(22, st.yw + (e.clientX - st.x) * .2));
+    if (e.pointerType === 'mouse') cur.t = Math.max(34, Math.min(62, st.t - (e.clientY - st.y) * .2));
+    el.style.setProperty('--yaw', cur.y.toFixed(1) + 'deg'); el.style.setProperty('--tilt', cur.t.toFixed(1) + 'deg'); });
+  const end = () => { st = null; el.classList.remove('drag'); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('dblclick', () => { cur = { ...base }; el.style.removeProperty('--yaw'); el.style.removeProperty('--tilt'); });
+}
+drawMap();
+render();
+if (side === 'dev') { drawTowers(); stage3d($('map'), $('plane'), 1000); liveMap(); }
+if (side === 'coach') stage3d($('board'), $('pitch'), 600, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-q],[data-g],[data-gs]'); if (!b) return;
+  if (b.dataset.q) { quest = b.dataset.q; gi = 0; } else if (b.dataset.g) gi = +b.dataset.g; else gi += +b.dataset.gs;
+  drawQuests(T[lang]);
+  if (!b.dataset.q) { const f = $('qcard').querySelector(b.dataset.g ? `[data-g="${gi}"]` : `[data-gs="${b.dataset.gs}"]`); if (f) f.focus(); }
+});
+
+}
+</script>
+
+</body>
+</html>
